@@ -7,67 +7,21 @@ const AUTH_KEY = 'portfolio_admin_auth';
 const ADMIN_PASSWORD = 'jaswanth2026';
 
 // ============ DEFAULT DATA ============
-const DEFAULT_DATA = {
-  about: {
-    greeting: "👋 Hello, I'm",
-    name: "Jaswanth Yadav Keerthi",
-    tagline: "Aspiring AI/ML Engineer | Full-Stack & Systems Enthusiast",
-    bio: "I'm a 4th-year B.Tech Computer Science student at RGUKT – IIIT-AP, RK Valley, with a strong academic record (CGPA 9.1/10.0) and a deep passion for AI/ML and systems programming. I've worked on end-to-end ML pipelines, multi-agent AI systems, and full-stack applications spanning React, Rust, and FastAPI. I'm actively seeking AI/ML internships and placements where I can apply my skills to real-world problems.",
-    stats: [
-      { value: "9.1", label: "CGPA / 10.0", suffix: "" },
-      { value: "7", label: "Projects Built", suffix: "+" },
-      { value: "4", label: "Certifications", suffix: "+" },
-      { value: "1", label: "ML Internship", suffix: "" }
-    ]
-  },
-  skills: [
-    { id: 1, title: "Languages", icon: "💻", tags: ["Python", "Rust", "JavaScript", "TypeScript", "SQL", "C"], visible: true },
-    { id: 2, title: "Frameworks & Libraries", icon: "📦", tags: ["React", "React Native", "FastAPI", "Node.js", "Tauri v2", "scikit-learn", "XGBoost", "HuggingFace"], visible: true },
-    { id: 3, title: "ML / AI", icon: "🧠", tags: ["Supervised Learning", "RAG Pipelines", "FAISS", "Sentence Transformers", "SHAP", "ROUGE", "LLM Integration", "Agentic AI", "PyTorch"], visible: true },
-    { id: 4, title: "Tools & Platforms", icon: "🔧", tags: ["Docker", "Git", "MongoDB", "Supabase", "PostgreSQL", "JWT Auth", "SSE Streaming"], visible: true },
-    { id: 5, title: "CS Fundamentals", icon: "🌐", tags: ["System Design", "OOP", "DBMS", "Operating Systems", "Computer Networks", "DSA", "Compiler Design"], visible: true }
-  ],
-  projects: [
-    { id: 1, title: "Agentic Research Bot", icon: "🤖", category: "ai", badge: "AI / Agents", description: "A 6-agent autonomous research pipeline that parallelizes and peer-reviews academic literature synthesis from arXiv using LLMs.", tech: ["Python", "FastAPI", "FAISS", "MiniLM", "ROUGE", "LLMs"], github: "https://github.com/Jaswanth258", highlights: ["Architected a 6-agent collaborative pipeline using LLMs", "Built a local RAG pipeline using FAISS and MiniLM", "Implemented ROUGE evaluation metrics", "Dynamic fallback logic for API failures"], visible: true },
-    { id: 2, title: "AgriYield Predictor", icon: "🌾", category: "ml", badge: "Machine Learning", description: "Crop yield prediction pipeline using a custom VotingRegressor ensemble with SHAP explainability.", tech: ["scikit-learn", "XGBoost", "LightGBM", "SHAP", "FastAPI"], github: "https://github.com/Jaswanth258", highlights: ["Custom VotingRegressor ensemble", "SHAP feature importance", "Real-time weather API integration", "FastAPI backend"], visible: true },
-    { id: 3, title: "Traffic Demand Prediction", icon: "🚗", category: "ml", badge: "Machine Learning", description: "Hybrid two-stage ensembling pipeline solving temporal train/test distribution mismatch.", tech: ["LightGBM", "XGBoost", "Ridge", "CUDA", "Pandas"], github: "https://github.com/Jaswanth258", highlights: ["Solved temporal distribution mismatch", "Stage-2 Ridge Regression calibration", "Spatial-temporal feature engineering", "GPU-accelerated ensembling"], visible: true },
-    { id: 4, title: "F1 Race Prediction", icon: "🏎️", category: "ml", badge: "Deep Learning", description: "PyTorch tabular MLP predicting Formula 1 finishing positions.", tech: ["PyTorch", "MLP", "AdamW", "Huber Loss", "NumPy"], github: "https://github.com/Jaswanth258", highlights: ["PyTorch tabular MLP", "BatchNorm and variable dropout", "Huber Loss for outlier robustness", "Domain-specific feature engineering"], visible: true },
-    { id: 5, title: "FRIDAY — AI Desktop Assistant", icon: "🖥️", category: "tool", badge: "Desktop App", description: "Cross-platform desktop AI assistant built with Rust (Tauri v2) and React.", tech: ["Rust", "Tauri v2", "React", "LLM APIs", "SSE"], github: "https://github.com/Jaswanth258", highlights: ["Rust + Tauri v2 native app", "Screen capture and web scraping", "SSE streaming for real-time AI", "Cross-platform compatibility"], visible: true },
-    { id: 6, title: "Hall Management Portal", icon: "🏫", category: "fullstack", badge: "Full-Stack", description: "Full-stack web application serving 10,000+ students.", tech: ["React", "TypeScript", "Node.js", "Express", "MongoDB"], github: "https://github.com/Jaswanth258", highlights: ["Serving 10,000+ students", "Role-based access control", "Real-time notifications", "Responsive TypeScript UI"], visible: true },
-    { id: 7, title: "Web Price Tracker", icon: "🕷️", category: "tool", badge: "Scraper / Tool", description: "Automated price monitoring system with Docker.", tech: ["Python", "SQLite", "Alembic", "Docker", "BeautifulSoup"], github: "https://github.com/Jaswanth258", highlights: ["Scheduled web scraping", "Historical price tracking", "Alert notifications", "Dockerized deployment"], visible: true }
-  ],
-  experience: [
-    { id: 1, title: "ML Intern", company: "Infosys Springboard — Virtual Internship", date: "Feb 2026 — Mar 2026", points: ["Built Agricultural Yield Predictor using ensemble VotingRegressor", "Implemented SHAP for model interpretability", "Analyzed soil NPK levels, temperature, and rainfall", "Designed FastAPI backend with weather API integration"], visible: true }
-  ],
-  education: [
-    { id: 1, title: "B.Tech — Computer Science & Engineering", institution: "RGUKT — IIIT-AP, RK Valley", date: "2023 — Present", gpa: "CGPA: 9.1 / 10.0", details: "DSA, OOP, Machine Learning, OS, DBMS, Computer Networks, Compiler Design", visible: true },
-    { id: 2, title: "Pre-University — MPC", institution: "RGUKT — IIIT-AP, RK Valley", date: "2021 — 2023", gpa: "CGPA: 10.0 / 10.0 — Perfect Score", details: "", visible: true },
-    { id: 3, title: "SSC", institution: "Sri Chaitanya Talent School, Anantapur", date: "2020 — 2021", gpa: "600 / 600 — Perfect Score", details: "", visible: true }
-  ],
-  certifications: [
-    { id: 1, title: "Google Cloud Arcade — Legend Tier", issuer: "Google Cloud • 2025", icon: "☁️", description: "Completed all GCP challenge tracks with peer-learning sessions on cloud architecture and scalable AI deployments.", visible: true },
-    { id: 2, title: "AI Search Methods & Problem Solving", issuer: "NPTEL — IIT Madras", icon: "🧠", description: "Certified in heuristics, intelligent system design, and search algorithms.", visible: true },
-    { id: 3, title: "Cloud Computing", issuer: "NPTEL — IIT Kharagpur", icon: "🌐", description: "Certified in distributed computing, virtualization, and cloud service models.", visible: true },
-    { id: 4, title: "Deep Learning", issuer: "NPTEL — IIT Madras", icon: "🔬", description: "Neural network architectures, optimization, and training methodologies.", visible: true }
-  ],
-  blog: [
-    { id: 1, title: "Building a 6-Agent RAG Pipeline from Scratch", tag: "AI Architecture", description: "How I designed a multi-agent system for academic literature synthesis.", icon: "🤖", status: "coming_soon", visible: true },
-    { id: 2, title: "SHAP Explainability in Production ML Systems", tag: "Explainable AI", description: "Using SHAP to make ensemble predictions interpretable.", icon: "📊", status: "coming_soon", visible: true },
-    { id: 3, title: "Why I Chose Rust + Tauri for Desktop AI Apps", tag: "Systems Programming", description: "Building FRIDAY and why Rust's safety guarantees matter.", icon: "🦀", status: "coming_soon", visible: true }
-  ],
-  contact: {
-    email: "jaswanthy258@gmail.com",
-    phone: "+91 7989456353",
-    github: "https://github.com/Jaswanth258",
-    linkedin: "https://www.linkedin.com/in/jaswanthyadavkeerthi07"
-  }
-};
 
 // ============ DATA MANAGEMENT ============
 function getData() {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) return JSON.parse(stored);
+    if (stored) {
+      const saved = JSON.parse(stored);
+      const data = { ...structuredClone(DEFAULT_DATA), ...saved };
+      data.about = { ...structuredClone(DEFAULT_DATA.about), ...saved.about };
+      data.contact = { ...structuredClone(DEFAULT_DATA.contact), ...saved.contact };
+      for (const key of ['skills', 'projects', 'experience', 'education', 'certifications', 'blog']) {
+        if (!Array.isArray(data[key])) data[key] = structuredClone(DEFAULT_DATA[key]);
+      }
+      return data;
+    }
   } catch (e) { console.error('Error reading data:', e); }
   return JSON.parse(JSON.stringify(DEFAULT_DATA));
 }
@@ -167,7 +121,7 @@ function setupSidebar() {
 function setupHeaderActions() {
   document.getElementById('btn-save-all').addEventListener('click', () => {
     saveData(currentData);
-    showToast('All changes saved successfully!');
+    showToast('Saved in this browser. Refresh the portfolio if needed.');
   });
 
   document.getElementById('btn-reset').addEventListener('click', () => {
@@ -320,6 +274,7 @@ function bindSkillEvents(container) {
 
     card.querySelector('.toggle-visible').addEventListener('change', (e) => {
       skill.visible = e.target.checked;
+      saveData(currentData);
     });
 
     card.querySelector('[data-action="edit-skill"]').addEventListener('click', () => {
@@ -330,6 +285,7 @@ function bindSkillEvents(container) {
     card.querySelector('[data-action="delete-skill"]')?.addEventListener('click', () => {
       if (confirm(`Delete "${skill.title}"?`)) {
         currentData.skills = currentData.skills.filter(s => s.id !== id);
+        saveData(currentData);
         renderSection('skills');
       }
     });
@@ -338,6 +294,7 @@ function bindSkillEvents(container) {
       skill.title = card.querySelector('.skill-title-input').value;
       skill.icon = card.querySelector('.skill-icon-input').value;
       skill.tags = card.querySelector('.skill-tags-input').value.split(',').map(t => t.trim()).filter(Boolean);
+      saveData(currentData);
       renderSection('skills');
     });
   });
@@ -375,7 +332,7 @@ function renderListSection(container, key, config) {
     const item = items.find(i => i.id === id);
     if (!item) return;
 
-    card.querySelector('.toggle-visible')?.addEventListener('change', (e) => { item.visible = e.target.checked; });
+    card.querySelector('.toggle-visible')?.addEventListener('change', (e) => { item.visible = e.target.checked; saveData(currentData); });
 
     card.querySelector('[data-action="edit"]')?.addEventListener('click', () => {
       showEditForm(container, key, item, config);
@@ -384,6 +341,7 @@ function renderListSection(container, key, config) {
     card.querySelector('[data-action="delete"]')?.addEventListener('click', () => {
       if (confirm(`Delete "${item.title}"?`)) {
         currentData[key] = items.filter(i => i.id !== id);
+        saveData(currentData);
         renderSection(key);
       }
     });
@@ -405,7 +363,20 @@ function showEditForm(container, key, item, config) {
   area.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
   document.getElementById('save-edit').addEventListener('click', () => {
+    const demoField = area.querySelector('#edit-demo');
+    if (demoField && demoField.value.trim()) {
+      try {
+        const url = new URL(demoField.value.trim());
+        if (!['http:', 'https:'].includes(url.protocol)) throw new Error('Unsupported URL');
+      } catch {
+        demoField.setCustomValidity('Enter a full http:// or https:// URL.');
+        demoField.reportValidity();
+        demoField.setCustomValidity('');
+        return;
+      }
+    }
     config.saveItem(item, area);
+    saveData(currentData);
     renderSection(key);
     showToast(`${config.itemName} saved!`);
   });
@@ -433,7 +404,7 @@ function renderProjects(container) {
         <div class="item-card-meta">${esc(p.badge)} • ${esc(p.category)}</div>
         <div class="item-card-tags">${p.tech.map(t => `<span class="item-card-tag">${esc(t)}</span>`).join('')}</div>
       </div>`,
-    createNew: (id) => ({ id, title: "", icon: "🆕", category: "ml", badge: "Machine Learning", description: "", tech: [], github: "https://github.com/Jaswanth258", highlights: [], visible: true }),
+    createNew: (id) => ({ id, title: "", icon: "🆕", category: "ml", badge: "Machine Learning", description: "", tech: [], github: "", demo: "", highlights: [], visible: true }),
     renderEditForm: (p) => `
       <div class="form-row">
         <div class="form-group"><label>Title</label><input type="text" id="edit-title" value="${esc(p.title)}"></div>
@@ -453,16 +424,19 @@ function renderProjects(container) {
       <div class="form-group"><label>Description</label><textarea id="edit-desc" rows="3">${esc(p.description)}</textarea></div>
       <div class="form-group"><label>Tech Stack (comma-separated)</label><input type="text" id="edit-tech" value="${p.tech.join(', ')}"></div>
       <div class="form-group"><label>GitHub URL</label><input type="text" id="edit-github" value="${esc(p.github)}"></div>
+      <div class="form-group"><label for="edit-demo">Live demo URL</label><input type="url" id="edit-demo" value="${esc(p.demo ?? (p.id === 2 && p.github === 'https://github.com/Jaswanth258/AgriYield-Predictor-Forecasting-Crop-Yield-Using-Environmental-and-Soil-Data' ? 'https://agriyield-predictor-forecasting-crop.onrender.com' : ''))}" placeholder="https://your-project.example"><small>Optional. Leave blank to hide the live demo button.</small></div>
       <div class="form-group"><label>Key Highlights (one per line)</label><textarea id="edit-highlights" rows="4">${(p.highlights||[]).join('\n')}</textarea></div>
     `,
     saveItem: (p, area) => {
       p.title = area.querySelector('#edit-title').value;
       p.icon = area.querySelector('#edit-icon').value;
       p.category = area.querySelector('#edit-category').value;
+      p.categories = [{ ai: 'AI agents', ml: 'Machine learning', fullstack: 'Full stack', tool: 'Backend' }[p.category]];
       p.badge = area.querySelector('#edit-badge').value;
       p.description = area.querySelector('#edit-desc').value;
       p.tech = area.querySelector('#edit-tech').value.split(',').map(t=>t.trim()).filter(Boolean);
       p.github = area.querySelector('#edit-github').value;
+      p.demo = area.querySelector('#edit-demo').value.trim();
       p.highlights = area.querySelector('#edit-highlights').value.split('\n').map(h=>h.trim()).filter(Boolean);
     }
   });

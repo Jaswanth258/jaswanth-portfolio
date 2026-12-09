@@ -1,814 +1,137 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Jaswanth Yadav Keerthi — Aspiring AI/ML Engineer, Full-Stack Developer, and Systems Enthusiast. B.Tech CSE student at RGUKT IIIT-AP with expertise in ML pipelines, multi-agent AI systems, and full-stack applications.">
-  <meta name="keywords" content="AI, ML, Machine Learning, Deep Learning, Portfolio, Jaswanth, Full-Stack, Rust, Python, React">
-  <meta name="author" content="Jaswanth Yadav Keerthi">
-  <meta property="og:title" content="Jaswanth Yadav Keerthi — AI/ML Engineer Portfolio">
-  <meta property="og:description" content="Aspiring AI/ML Engineer building intelligent systems with Python, Rust, and React.">
-  <meta property="og:type" content="website">
-  <meta name="theme-color" content="#7c3aed">
-  <title>Jaswanth Yadav Keerthi — AI/ML Engineer Portfolio</title>
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-  <!-- Styles -->
-  <link rel="stylesheet" href="styles.css">
-
-  <!-- Favicon (inline SVG) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jaswanth Yadav Keerthi — Agentic Software Engineer</title>
+<meta name="description" content="Explore Jaswanth’s AI agents, machine learning experiments and desktop software.">
+<link rel="stylesheet" href="styles.css">
+<script defer src="defaults.js"></script>
+<script defer src="script.js"></script>
 </head>
-<body>
-
-  <!-- ===== PRELOADER ===== -->
-  <div class="preloader" id="preloader">
-    <div class="preloader-brain">
-      <div class="orbit"></div>
-      <div class="orbit"></div>
-      <div class="orbit"></div>
-      <div class="core"></div>
-    </div>
-    <div class="preloader-text">
-      <span>I</span><span>n</span><span>i</span><span>t</span><span>i</span><span>a</span><span>l</span><span>i</span><span>z</span><span>i</span><span>n</span><span>g</span>
-    </div>
-    <div class="preloader-bar">
-      <div class="preloader-bar-fill" id="preloader-bar-fill"></div>
-    </div>
-  </div>
-
-  <!-- ===== THREE.JS CANVAS ===== -->
-  <canvas id="cosmos-canvas"></canvas>
-
-  <!-- ===== MOBILE NAV OVERLAY ===== -->
-  <div class="nav-overlay"></div>
-
-  <!-- ===== NAVBAR ===== -->
-  <nav class="navbar" id="navbar">
-    <div class="container">
-      <a href="#hero" class="nav-logo">JK<span>.</span></a>
-
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#certifications">Certs</a></li>
-        <li><a href="#blog">Blog</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-
-      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- ===== MAIN CONTENT ===== -->
-  <main class="main-content">
-
-    <!-- ========== HERO ========== -->
-    <section id="hero" class="section">
-      <div class="hero-content">
-        <!-- Photo -->
-        <div class="hero-photo-wrapper float-anim">
-          <div class="hero-photo-ring"></div>
-          <div class="hero-photo-glow"></div>
-          <img src="assets/jaswanth.jpg" alt="Jaswanth Yadav Keerthi" class="hero-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <div class="hero-photo-fallback" style="display:none; width:180px; height:180px; border-radius:50%; background:linear-gradient(135deg,#7c3aed,#3b82f6); position:relative; z-index:1; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-size:3rem; font-weight:700; color:#fff;">JK</div>
-        </div>
-
-        <span class="hero-greeting" id="hero-greeting">👋 Hello, I'm</span>
-
-        <h1 class="hero-name shimmer-text" id="hero-name">Jaswanth Yadav Keerthi</h1>
-
-        <div class="hero-tagline">
-          <span id="typed-tagline"></span>
-        </div>
-
-        <p class="hero-bio" id="hero-bio">
-          A 4th-year B.Tech CS student at <span class="highlight">RGUKT – IIIT-AP</span> with a 
-          <span class="highlight">9.1 CGPA</span>, passionate about building end-to-end 
-          <span class="highlight">ML pipelines</span>, multi-agent AI systems, and full-stack applications 
-          spanning React, Rust, and FastAPI.
-        </p>
-
-        <div class="hero-cta">
-          <a href="#projects" class="btn btn-primary">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-            View Projects
-          </a>
-          <a href="#contact" class="btn btn-secondary">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-            Get In Touch
-          </a>
-        </div>
-
-        <div class="hero-socials">
-          <a href="https://github.com/Jaswanth258" id="hero-github" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/jaswanthyadavkeerthi07" id="hero-linkedin" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-          </a>
-        </div>
-
-        <div class="scroll-indicator">
-          <span>Scroll Down</span>
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </div>
-      </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-    <!-- ========== ABOUT ========== -->
-    <section id="about" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 class="section-title">About Me</h2>
-          <p class="section-subtitle">Building intelligent systems that solve real-world problems</p>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-text reveal" id="about-text">
-            <h3>I turn data into decisions & code into experiences ✨</h3>
-            <p>
-              I'm a <span class="highlight">4th-year B.Tech Computer Science</span> student at RGUKT – IIIT-AP, RK Valley, 
-              with a strong academic record (<span class="highlight">CGPA 9.1/10.0</span>) and a deep passion for 
-              <span class="highlight">AI/ML</span> and systems programming.
-            </p>
-            <p>
-              I've worked on end-to-end <span class="highlight">ML pipelines</span>, 
-              <span class="highlight">multi-agent AI systems</span>, and full-stack applications spanning 
-              React, Rust, and FastAPI. From building 6-agent RAG pipelines to training PyTorch neural networks 
-              for competitive challenges, I love pushing the boundaries of what's possible with code.
-            </p>
-            <p>
-              I'm actively seeking <span class="highlight">AI/ML internships and placements</span> where I can apply 
-              my skills to real-world problems at scale.
-            </p>
-          </div>
-
-          <div class="about-stats" id="about-stats">
-            <div class="stat-card reveal reveal-delay-1">
-              <div class="stat-number" data-count="9.1">0</div>
-              <div class="stat-label">CGPA / 10.0</div>
-            </div>
-            <div class="stat-card reveal reveal-delay-2">
-              <div class="stat-number" data-count="7" data-suffix="+">0</div>
-              <div class="stat-label">Projects Built</div>
-            </div>
-            <div class="stat-card reveal reveal-delay-3">
-              <div class="stat-number" data-count="4" data-suffix="+">0</div>
-              <div class="stat-label">Certifications</div>
-            </div>
-            <div class="stat-card reveal reveal-delay-4">
-              <div class="stat-number" data-count="1">0</div>
-              <div class="stat-label">ML Internship</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-    <!-- ========== SKILLS ========== -->
-    <section id="skills" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 class="section-title">Skills & Technologies</h2>
-          <p class="section-subtitle">My technical toolbox for building intelligent systems</p>
-        </div>
-
-        <div class="skills-grid" id="skills-grid">
-          <!-- Languages -->
-          <div class="skill-card reveal reveal-delay-1">
-            <div class="skill-card-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-            </div>
-            <h3>Languages</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Python</span>
-              <span class="skill-tag">Rust</span>
-              <span class="skill-tag">JavaScript</span>
-              <span class="skill-tag">TypeScript</span>
-              <span class="skill-tag">SQL</span>
-              <span class="skill-tag">C</span>
-            </div>
-          </div>
-
-          <!-- Frameworks -->
-          <div class="skill-card reveal reveal-delay-2">
-            <div class="skill-card-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
-            </div>
-            <h3>Frameworks & Libraries</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">React</span>
-              <span class="skill-tag">React Native</span>
-              <span class="skill-tag">FastAPI</span>
-              <span class="skill-tag">Node.js</span>
-              <span class="skill-tag">Tauri v2</span>
-              <span class="skill-tag">scikit-learn</span>
-              <span class="skill-tag">XGBoost</span>
-              <span class="skill-tag">HuggingFace</span>
-            </div>
-          </div>
-
-          <!-- ML/AI -->
-          <div class="skill-card reveal reveal-delay-3">
-            <div class="skill-card-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4c0 1.95-1.4 3.57-3.25 3.92L12 22"></path><path d="M12 2a4 4 0 0 0-4 4c0 1.95 1.4 3.57 3.25 3.92"></path><path d="M8.5 8.5L2 12l6.5 3.5"></path><path d="M15.5 8.5L22 12l-6.5 3.5"></path></svg>
-            </div>
-            <h3>ML / AI</h3>
-            <div class="skill-tags">
-              <span class="skill-tag accent">Supervised Learning</span>
-              <span class="skill-tag accent">RAG Pipelines</span>
-              <span class="skill-tag accent">FAISS</span>
-              <span class="skill-tag accent">Sentence Transformers</span>
-              <span class="skill-tag accent">SHAP</span>
-              <span class="skill-tag accent">ROUGE</span>
-              <span class="skill-tag accent">LLM Integration</span>
-              <span class="skill-tag accent">Agentic AI</span>
-              <span class="skill-tag accent">PyTorch</span>
-            </div>
-          </div>
-
-          <!-- Tools -->
-          <div class="skill-card reveal reveal-delay-4">
-            <div class="skill-card-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
-            </div>
-            <h3>Tools & Platforms</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Docker</span>
-              <span class="skill-tag">Git</span>
-              <span class="skill-tag">MongoDB</span>
-              <span class="skill-tag">Supabase</span>
-              <span class="skill-tag">PostgreSQL</span>
-              <span class="skill-tag">JWT Auth</span>
-              <span class="skill-tag">SSE Streaming</span>
-            </div>
-          </div>
-
-          <!-- Concepts -->
-          <div class="skill-card reveal reveal-delay-1">
-            <div class="skill-card-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-            </div>
-            <h3>CS Fundamentals</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">System Design</span>
-              <span class="skill-tag">OOP</span>
-              <span class="skill-tag">DBMS</span>
-              <span class="skill-tag">Operating Systems</span>
-              <span class="skill-tag">Computer Networks</span>
-              <span class="skill-tag">DSA</span>
-              <span class="skill-tag">Compiler Design</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-    <!-- ========== PROJECTS ========== -->
-    <section id="projects" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 class="section-title">Featured Projects</h2>
-          <p class="section-subtitle">From ML pipelines to desktop apps — here's what I've built</p>
-        </div>
-
-        <!-- Filter -->
-        <div class="projects-filter reveal">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="ml">Machine Learning</button>
-          <button class="filter-btn" data-filter="ai">AI / Agents</button>
-          <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
-          <button class="filter-btn" data-filter="tool">Tools</button>
-        </div>
-
-        <div class="projects-grid" id="projects-grid">
-
-          <!-- Project 1: Agentic Research Bot -->
-          <div class="project-card reveal" data-category="ai">
-            <div class="project-card-header">
-              <span class="project-icon">🤖</span>
-              <span class="project-type-badge ai">AI / Agents</span>
-            </div>
-            <div class="project-card-body">
-              <h3>Agentic Research Bot</h3>
-              <p>A 6-agent autonomous research pipeline (Planner, Researcher, Reviewer, TrendAnalyst, Writer, Critic) that parallelizes and peer-reviews academic literature synthesis from arXiv using LLMs.</p>
-              <div class="project-tech-tags">
-                <span class="project-tech-tag">Python</span>
-                <span class="project-tech-tag">FastAPI</span>
-                <span class="project-tech-tag">FAISS</span>
-                <span class="project-tech-tag">MiniLM</span>
-                <span class="project-tech-tag">ROUGE</span>
-                <span class="project-tech-tag">LLMs</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/Jaswanth258" target="_blank" rel="noopener noreferrer" class="project-link">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                  Source Code
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 2: AgriYield Predictor -->
-          <div class="project-card reveal" data-category="ml">
-            <div class="project-card-header">
-              <span class="project-icon">🌾</span>
-              <span class="project-type-badge ml">Machine Learning</span>
-            </div>
-            <div class="project-card-body">
-              <h3>AgriYield Predictor</h3>
-              <p>Crop yield prediction pipeline using a custom VotingRegressor ensemble (RandomForest + XGBoost + LightGBM) with SHAP explainability for feature importance visualization and real-time weather API integration.</p>
-              <div class="project-tech-tags">
-                <span class="project-tech-tag">scikit-learn</span>
-                <span class="project-tech-tag">XGBoost</span>
-                <span class="project-tech-tag">LightGBM</span>
-                <span class="project-tech-tag">SHAP</span>
-                <span class="project-tech-tag">FastAPI</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/Jaswanth258" target="_blank" rel="noopener noreferrer" class="project-link">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                  Source Code
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 3: Traffic Demand Prediction -->
-          <div class="project-card reveal" data-category="ml">
-            <div class="project-card-header">
-              <span class="project-icon">🚗</span>
-              <span class="project-type-badge ml">Machine Learning</span>
-            </div>
-            <div class="project-card-body">
-              <h3>Traffic Demand Prediction</h3>
-              <p>Hybrid two-stage ensembling pipeline solving temporal train/test distribution mismatch. Combined LightGBM/XGBoost with calibrated Ridge Regression (α=50.0) for stable linear extrapolation beyond GBDT training range.</p>
-              <div class="project-tech-tags">
-                <span class="project-tech-tag">LightGBM</span>
-                <span class="project-tech-tag">XGBoost</span>
-                <span class="project-tech-tag">Ridge</span>
-                <span class="project-tech-tag">CUDA</span>
-                <span class="project-tech-tag">Pandas</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/Jaswanth258" target="_blank" rel="noopener noreferrer" class="project-link">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                  Source Code
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 4: F1 Prediction Challenge -->
-          <div class="project-card reveal" data-category="ml">
-            <div class="project-card-header">
-              <span class="project-icon">🏎️</span>
-              <span class="project-type-badge dl">Deep Learning</span>
-            </div>
-            <div class="project-card-body">
-              <h3>F1 Race Prediction</h3>
-              <p>PyTorch tabular MLP predicting Formula 1 finishing positions using historical telemetry. Implemented BatchNorm, variable dropout, AdamW, Huber Loss (δ=1.0), and domain-specific racing feature engineering.</p>
-              <div class="project-tech-tags">
-                <span class="project-tech-tag">PyTorch</span>
-                <span class="project-tech-tag">MLP</span>
-                <span class="project-tech-tag">AdamW</span>
-                <span class="project-tech-tag">Huber Loss</span>
-                <span class="project-tech-tag">NumPy</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/Jaswanth258" target="_blank" rel="noopener noreferrer" class="project-link">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                  Source Code
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 5: FRIDAY -->
-          <div class="project-card reveal" data-category="tool">
-            <div class="project-card-header">
-              <span class="project-icon">🖥️</span>
-              <span class="project-type-badge tool">Desktop App</span>
-            </div>
-            <div class="project-card-body">
-              <h3>FRIDAY — AI Desktop Assistant</h3>
-              <p>A cross-platform desktop AI assistant built with Rust (Tauri v2) and React, featuring screen capture analysis, intelligent web scraping, and LLM-powered contextual assistance with real-time streaming.</p>
-              <div class="project-tech-tags">
-                <span class="project-tech-tag">Rust</span>
-                <span class="project-tech-tag">Tauri v2</span>
-                <span class="project-tech-tag">React</span>
-                <span class="project-tech-tag">LLM APIs</span>
-                <span class="project-tech-tag">SSE</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/Jaswanth258" target="_blank" rel="noopener noreferrer" class="project-link">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                  Source Code
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 6: HMC Portal -->
-          <div class="project-card reveal" data-category="fullstack">
-            <div class="project-card-header">
-              <span class="project-icon">🏫</span>
-              <span class="project-type-badge fullstack">Full-Stack</span>
-            </div>
-            <div class="project-card-body">
-              <h3>Hall Management Portal</h3>
-              <p>A full-stack web application serving 10,000+ students for hostel management, complaint tracking, and resource allocation. Built with modern TypeScript stack featuring real-time updates and role-based access control.</p>
-              <div class="project-tech-tags">
-                <span class="project-tech-tag">React</span>
-                <span class="project-tech-tag">TypeScript</span>
-                <span class="project-tech-tag">Node.js</span>
-                <span class="project-tech-tag">Express</span>
-                <span class="project-tech-tag">MongoDB</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/Jaswanth258" target="_blank" rel="noopener noreferrer" class="project-link">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                  Source Code
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 7: Web Price Tracker -->
-          <div class="project-card reveal" data-category="tool">
-            <div class="project-card-header">
-              <span class="project-icon">🕷️</span>
-              <span class="project-type-badge tool">Scraper / Tool</span>
-            </div>
-            <div class="project-card-body">
-              <h3>Web Price Tracker</h3>
-              <p>An automated price monitoring system with scheduled scraping, historical price tracking, and alert notifications. Containerized with Docker and uses database migrations for reliable data persistence.</p>
-              <div class="project-tech-tags">
-                <span class="project-tech-tag">Python</span>
-                <span class="project-tech-tag">SQLite</span>
-                <span class="project-tech-tag">Alembic</span>
-                <span class="project-tech-tag">Docker</span>
-                <span class="project-tech-tag">BeautifulSoup</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/Jaswanth258" target="_blank" rel="noopener noreferrer" class="project-link">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                  Source Code
-                </a>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-    <!-- ========== EXPERIENCE ========== -->
-    <section id="experience" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 class="section-title">Experience</h2>
-          <p class="section-subtitle">Professional journey in AI/ML and software engineering</p>
-        </div>
-
-        <div class="timeline" id="experience-timeline">
-          <div class="timeline-item reveal">
-            <div class="timeline-dot"></div>
-            <div class="timeline-card">
-              <span class="timeline-date">Feb 2026 — Mar 2026</span>
-              <h3>ML Intern</h3>
-              <h4>Infosys Springboard — Virtual Internship</h4>
-              <ul>
-                <li>Built an Agricultural Yield Predictor using a custom ensemble VotingRegressor combining RandomForest, XGBoost, and LightGBM models</li>
-                <li>Implemented SHAP (SHapley Additive exPlanations) for model interpretability and feature importance visualization</li>
-                <li>Analyzed soil NPK levels, temperature, and rainfall contributions to crop yield predictions</li>
-                <li>Designed a FastAPI backend with real-time weather API integration using geo-coordinates for missing microclimate features</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-    <!-- ========== EDUCATION ========== -->
-    <section id="education" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 class="section-title">Education</h2>
-          <p class="section-subtitle">Academic foundation in Computer Science</p>
-        </div>
-
-        <div class="timeline" id="education-timeline">
-          <!-- B.Tech -->
-          <div class="timeline-item reveal">
-            <div class="timeline-dot"></div>
-            <div class="timeline-card">
-              <span class="timeline-date">2023 — Present</span>
-              <h3>B.Tech — Computer Science & Engineering</h3>
-              <h4>RGUKT — IIIT-AP, RK Valley</h4>
-              <p>Relevant Courses: Data Structures & Algorithms, Object-Oriented Programming, Machine Learning, Operating Systems, DBMS, Computer Networks, Compiler Design, Computer Architecture</p>
-              <div class="timeline-gpa">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-                CGPA: 9.1 / 10.0
-              </div>
-            </div>
-          </div>
-
-          <!-- Pre-University -->
-          <div class="timeline-item reveal">
-            <div class="timeline-dot"></div>
-            <div class="timeline-card">
-              <span class="timeline-date">2021 — 2023</span>
-              <h3>Pre-University — MPC (Maths, Physics, Chemistry)</h3>
-              <h4>RGUKT — IIIT-AP, RK Valley</h4>
-              <div class="timeline-gpa">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-                CGPA: 10.0 / 10.0 — Perfect Score
-              </div>
-            </div>
-          </div>
-
-          <!-- SSC -->
-          <div class="timeline-item reveal">
-            <div class="timeline-dot"></div>
-            <div class="timeline-card">
-              <span class="timeline-date">2020 — 2021</span>
-              <h3>SSC (Secondary School Certificate)</h3>
-              <h4>Sri Chaitanya Talent School, Anantapur</h4>
-              <div class="timeline-gpa">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-                600 / 600 — Perfect Score
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-    <!-- ========== CERTIFICATIONS ========== -->
-    <section id="certifications" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 class="section-title">Certifications & Achievements</h2>
-          <p class="section-subtitle">Continuous learning across AI, Cloud, and Deep Learning</p>
-        </div>
-
-        <div class="certs-grid" id="certs-grid">
-          <!-- Google Cloud Arcade -->
-          <div class="cert-card reveal">
-            <div class="cert-badge google">☁️</div>
-            <h3>Google Cloud Arcade — Legend Tier</h3>
-            <div class="cert-issuer">Google Cloud • 2025</div>
-            <p>Completed all GCP challenge tracks with peer-learning sessions on cloud architecture and scalable AI deployments.</p>
-          </div>
-
-          <!-- NPTEL AI Search -->
-          <div class="cert-card reveal">
-            <div class="cert-badge nptel">🧠</div>
-            <h3>AI Search Methods & Problem Solving</h3>
-            <div class="cert-issuer">NPTEL — IIT Madras</div>
-            <p>Certified in heuristics, intelligent system design, and search algorithms applicable to healthcare AI workflows.</p>
-          </div>
-
-          <!-- NPTEL Cloud -->
-          <div class="cert-card reveal">
-            <div class="cert-badge nptel">🌐</div>
-            <h3>Cloud Computing</h3>
-            <div class="cert-issuer">NPTEL — IIT Kharagpur</div>
-            <p>Certified in distributed computing, virtualization, and cloud service models relevant to Digital Health Solutions.</p>
-          </div>
-
-          <!-- NPTEL Deep Learning -->
-          <div class="cert-card reveal">
-            <div class="cert-badge nptel">🔬</div>
-            <h3>Deep Learning</h3>
-            <div class="cert-issuer">NPTEL — IIT Madras</div>
-            <p>Comprehensive deep learning certification covering neural network architectures, optimization, and training methodologies.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-    <!-- ========== BLOG ========== -->
-    <section id="blog" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 class="section-title">Blog</h2>
-          <p class="section-subtitle">Thoughts, tutorials, and learnings from my AI/ML journey</p>
-        </div>
-
-        <div class="blog-grid" id="blog-grid">
-          <!-- Blog Post 1 -->
-          <div class="blog-card reveal">
-            <div class="blog-card-img" style="background: linear-gradient(135deg, rgba(124,58,237,0.3), rgba(59,130,246,0.3));">
-              <span class="blog-coming-soon">Coming Soon</span>
-              🤖
-            </div>
-            <div class="blog-card-content">
-              <span class="blog-card-tag">AI Architecture</span>
-              <h3>Building a 6-Agent RAG Pipeline from Scratch</h3>
-              <p>How I designed a multi-agent system where Planners, Researchers, and Critics collaborate autonomously to synthesize academic literature.</p>
-            </div>
-          </div>
-
-          <!-- Blog Post 2 -->
-          <div class="blog-card reveal">
-            <div class="blog-card-img" style="background: linear-gradient(135deg, rgba(6,214,160,0.3), rgba(34,211,238,0.3));">
-              <span class="blog-coming-soon">Coming Soon</span>
-              📊
-            </div>
-            <div class="blog-card-content">
-              <span class="blog-card-tag">Explainable AI</span>
-              <h3>SHAP Explainability in Production ML Systems</h3>
-              <p>A deep dive into using SHapley Additive exPlanations to make ensemble model predictions interpretable for stakeholders.</p>
-            </div>
-          </div>
-
-          <!-- Blog Post 3 -->
-          <div class="blog-card reveal">
-            <div class="blog-card-img" style="background: linear-gradient(135deg, rgba(251,191,36,0.3), rgba(236,72,153,0.3));">
-              <span class="blog-coming-soon">Coming Soon</span>
-              🦀
-            </div>
-            <div class="blog-card-content">
-              <span class="blog-card-tag">Systems Programming</span>
-              <h3>Why I Chose Rust + Tauri for Desktop AI Apps</h3>
-              <p>The journey of building FRIDAY — a cross-platform AI assistant — and why Rust's safety guarantees matter for production tools.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-    <!-- ========== CONTACT ========== -->
-    <section id="contact" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 class="section-title">Let's Connect</h2>
-          <p class="section-subtitle">Have an opportunity or just want to say hi? I'd love to hear from you</p>
-        </div>
-
-        <div class="contact-grid">
-          <div class="contact-info reveal">
-            <h3>Get in touch 🚀</h3>
-            <p>I'm actively looking for AI/ML internships and full-time opportunities. Whether you have a project in mind or just want to connect, feel free to reach out!</p>
-
-            <div class="contact-details">
-              <a href="mailto:jaswanthy258@gmail.com" class="contact-item" id="contact-email-link">
-                <div class="contact-item-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                </div>
-                <div class="contact-item-text">
-                  <span class="contact-item-label">Email</span>
-                  <span class="contact-item-value">jaswanthy258@gmail.com</span>
-                </div>
-              </a>
-
-              <a href="tel:+917989456353" class="contact-item" id="contact-phone-link">
-                <div class="contact-item-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                </div>
-                <div class="contact-item-text">
-                  <span class="contact-item-label">Phone</span>
-                  <span class="contact-item-value">+91 7989456353</span>
-                </div>
-              </a>
-
-              <a href="https://github.com/Jaswanth258" target="_blank" rel="noopener noreferrer" class="contact-item" id="contact-github-link">
-                <div class="contact-item-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                </div>
-                <div class="contact-item-text">
-                  <span class="contact-item-label">GitHub</span>
-                  <span class="contact-item-value">github.com/Jaswanth258</span>
-                </div>
-              </a>
-
-              <a href="https://www.linkedin.com/in/jaswanthyadavkeerthi07" target="_blank" rel="noopener noreferrer" class="contact-item" id="contact-linkedin-link">
-                <div class="contact-item-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                </div>
-                <div class="contact-item-text">
-                  <span class="contact-item-label">LinkedIn</span>
-                  <span class="contact-item-value">Jaswanth Yadav Keerthi</span>
-                </div>
-              </a>
-            </div>
-          </div>
-
-          <div class="contact-form-wrapper reveal">
-            <form id="contact-form">
-              <div class="form-group">
-                <label for="contact-name">Your Name</label>
-                <input type="text" id="contact-name" name="name" placeholder="John Doe" required>
-              </div>
-              <div class="form-group">
-                <label for="contact-email">Your Email</label>
-                <input type="email" id="contact-email" name="email" placeholder="john@example.com" required>
-              </div>
-              <div class="form-group">
-                <label for="contact-message">Message</label>
-                <textarea id="contact-message" name="message" placeholder="Hi Jaswanth, I'd like to discuss..." required></textarea>
-              </div>
-              <button type="submit" class="btn-submit">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-                Send Message
-              </button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ===== PROJECT MODAL ===== -->
-  <div class="modal-overlay" id="project-modal">
-    <div class="modal">
-      <button class="modal-close" id="modal-close" aria-label="Close modal">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-      </button>
-      <div class="modal-header">
-        <span class="modal-icon" id="modal-icon"></span>
-        <div class="modal-header-text">
-          <h2 id="modal-title"></h2>
-          <span class="project-type-badge" id="modal-badge"></span>
-        </div>
-      </div>
-      <div class="modal-body">
-        <p id="modal-description"></p>
-        <h4>Key Highlights</h4>
-        <ul class="modal-highlights" id="modal-highlights"></ul>
-        <h4>Tech Stack</h4>
-        <div class="modal-tech" id="modal-tech"></div>
-        <div class="modal-cta" id="modal-cta"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===== BACK TO TOP ===== -->
-  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
-    <svg class="progress-ring" viewBox="0 0 54 54">
-      <circle cx="27" cy="27" r="25.5"></circle>
-    </svg>
-    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
-  </button>
-
-  <!-- ===== FOOTER ===== -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-socials">
-          <a href="https://github.com/Jaswanth258" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/jaswanthyadavkeerthi07" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-          </a>
-        </div>
-        <p class="footer-text">
-          Designed & Built by <strong>Jaswanth Yadav Keerthi</strong> with <span class="heart">♥</span> & Three.js
-        </p>
-        <p class="footer-text">© 2026 All Rights Reserved</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ===== SCRIPTS (CDN) ===== -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-  <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
-
-  <!-- Main Script -->
-  <script src="script.js"></script>
-
-</body>
-</html>
+<body id="top">
+<header><a class="logo" href="#top">JYK<span>.</span></a>
+<select aria-label="Theme"><option value="doom">Doom</option><option value="ember">Ember</option><option value="ivory">Ivory</option></select>
+<button class="menu-toggle" type="button" aria-haspopup="dialog" aria-controls="site-menu">Menu <span aria-hidden="true">☰</span></button></header>
+<dialog id="site-menu" aria-labelledby="menu-title">
+<div class="menu-panel"><div class="menu-top"><span id="menu-title">JYK / MENU</span><button type="button" class="menu-close" aria-label="Close menu">Close ×</button></div>
+<nav class="menu-links" aria-label="Main navigation"><a href="#work">Work <span>01</span></a><a href="#services">Services <span>02</span></a><a href="#research">Research <span>03</span></a><a href="#journey">Journey <span>04</span></a><a href="#lab">Lab <span>05</span></a><a href="#blog">Writing <span>06</span></a><a href="#about">About <span>07</span></a><a href="#contact">Contact <span>08</span></a></nav>
+<p>Have an idea? <a href="#contact">Let’s connect ↗</a></p></div></dialog>
+<main>
+<div class="hero">
+<div class="intro"><small id="hero-tagline">Agentic software engineer</small><p id="hero-greeting"></p>
+<h1>I build systems<br>that <em>think, plan</em><br>and act.</h1>
+<a class="cta" href="#work">Explore work ↓</a> <a class="research-link" href="#research">Current research ↓</a></div>
+<div class="hero-glow" aria-hidden="true"></div>
+<div class="name" aria-hidden="true">Jaswanth Yadav</div>
+<div class="lanyard-area">
+<div class="lanyard-strap" aria-hidden="true"><span>JYK / ENGINEERING</span><span>JYK / ENGINEERING</span></div>
+<div class="lanyard-clip" aria-hidden="true"></div>
+<div class="badge-motion">
+<div class="identity-badge" tabindex="0" role="group" aria-label="Interactive identity badge. Drag to move or use arrow keys.">
+<div class="badge-top"><span>JYK / PORTFOLIO</span><span>EST. 2026</span></div>
+<div class="badge-photo"><img src="assets/jaswanth.jpg" alt="Portrait of Jaswanth Yadav Keerthi"></div>
+<div class="badge-info"><span class="badge-label">ENGINEERING / RESEARCH</span><strong class="badge-name">Jaswanth Yadav Keerthi</strong><span class="badge-role">Agentic software engineer</span></div>
+<div class="badge-bottom"><span>BUILD · TEST · LEARN</span><span class="badge-barcode" aria-hidden="true"></span></div>
+</div></div>
+<p class="drag-hint">DRAG TO EXPLORE <span aria-hidden="true">↗</span></p>
+</div></div>
+<section class="roles-banner" aria-label="Engineering roles">
+<p class="roles-label">Areas of focus <span aria-hidden="true">↘</span></p>
+<ul class="roles-list"><li>AI Engineer</li><li>ML Engineer</li><li>DL Engineer</li></ul>
+</section>
+<section id="work"><small>Portfolio</small><h2>Selected work</h2><div id="filters"></div><div id="projects"></div></section>
+<section id="services" aria-labelledby="services-heading">
+<small>What I can do</small>
+<div class="services-intro"><h2 id="services-heading">From a question<br>to something useful.</h2><p>I work across AI, machine learning and software engineering, turning ideas and data into systems people can explore and use.</p></div>
+<div class="service-list">
+<article><span>01 / AI SYSTEMS</span><h3>Agentic AI & retrieval</h3><p>Build assistants that search, organize and reason over information, with workflows that make their sources and decisions easier to inspect.</p><a href="#lab">Explore workflows ↗</a></article>
+<article><span>02 / MACHINE LEARNING</span><h3>Prediction & analysis</h3><p>Prepare data, compare models and evaluate results for forecasting, classification and other prediction problems.</p><a href="#work">See selected work ↗</a></article>
+<article><span>03 / SOFTWARE ENGINEERING</span><h3>Applications & APIs</h3><p>Connect models and data to interfaces, backend services and tools designed around a real workflow.</p><a href="#contact">Discuss a project ↗</a></article>
+</div>
+<div class="approach">
+<div class="approach-heading"><small>How I solve a problem</small><h3>Find. Build. Assure.</h3><p>Each stage informs the next. The aim is to understand the problem, make a useful solution, and check how it behaves.</p></div>
+<ol class="approach-steps">
+<li><b>Find</b><p>Listen, clarify the problem, explore the data and define what success looks like.</p></li>
+<li><b>Design</b><p>Choose a practical approach, identify constraints and map the important decisions.</p></li>
+<li><b>Build</b><p>Create a working solution in small steps, making it possible to learn and improve along the way.</p></li>
+<li><b>Assure</b><p>Test against the goal, investigate failures and communicate the results and remaining limits.</p></li>
+</ol></div>
+<div class="principles">
+<small>My principles</small><h3>How I work.</h3>
+<div class="principles-grid">
+<article><h4>Start with the problem</h4><p>Understand who needs the solution and why before choosing the technology.</p></article>
+<article><h4>Evidence over assumptions</h4><p>Use data and tests to check whether an idea works, and investigate unexpected outcomes.</p></article>
+<article><h4>Build with clarity</h4><p>Make systems and decisions understandable to the people who use and maintain them.</p></article>
+<article><h4>Stay curious</h4><p>Learn from failures, share limitations and keep improving the work.</p></article>
+</div><a class="services-cta" href="#contact">Have a problem in mind? Let’s talk ↗</a>
+</div></section>
+<section id="research" aria-labelledby="research-title">
+<small>Ongoing research · EAG-Verifier</small>
+<h2 id="research-title">Detecting hallucinations in AI-generated text</h2>
+<p>When a model makes a claim, can we find the right passage and tell whether it supports the claim, contradicts it, or leaves the question open? I’m testing those two steps separately.</p>
+<div class="experiments">
+<figure>
+<figcaption>How often did the right evidence rank first?</figcaption>
+<p>FEVER · Recall@1 across 300 verifiable claims</p>
+<div style="--score:45.67%">BM25 <b>45.67%</b></div>
+<div style="--score:46.67%">Dense retrieval <b>46.67%</b></div>
+<div style="--score:52%">Hybrid retrieval <b>52.00%</b></div>
+<div style="--score:42%">Hybrid + reranker <b>42.00%</b></div>
+<p>Combining keyword and semantic search put the right passage first for 156 claims. Adding a reranker dropped that count to 126.</p>
+</figure>
+<figure>
+<figcaption>When should a verifier withhold judgment?</figcaption>
+<p>RAGTruth · 6,844 sentence claims from 900 responses</p>
+<strong>−7.88 pp</strong>
+<p>Change in classification accuracy after adding an evidence check. The check made the verifier withhold judgment on 830 claims. In this experiment, the extra caution hurt overall accuracy.</p>
+<details><summary>How I tested it</summary><p>I compared the same verifier with and without a rule that checks how much of the claim the evidence covers, how far apart retrieval scores are and how uncertain the inference model is. I grouped responses by their 150 source documents when estimating uncertainty.</p></details>
+</figure>
+</div>
+</section>
+<section id="about"><small>About me</small><h2 id="about-name">Jaswanth Yadav Keerthi</h2>
+<p id="about-bio">I’m a final-year computer science student at RGUKT, RK Valley. I like working on the parts of AI systems that are easy to miss in a demo. How do you check a research summary? What happens when a forecast has to go beyond the training data?</p>
+<div id="about-stats" class="about-stats"></div>
+<div id="skills"></div></section>
+<section id="journey"><small>Journey</small><h2>Experience & education</h2><div id="history"></div>
+<h3>Competitions & achievements</h3><div id="results"></div>
+<h3>Certifications</h3><div id="awards"></div></section>
+<section id="lab" aria-labelledby="lab-heading">
+<small>Engineering lab</small><h2 id="lab-heading">How things work.</h2>
+<p>Explore the steps behind a few of my projects.</p>
+<div class="lab-carousel" role="region" aria-roledescription="carousel" aria-label="Project workflows">
+<div class="lab-controls" hidden>
+<p class="lab-counter" aria-live="polite"></p>
+<div><button type="button" class="lab-prev" aria-label="Previous workflow">←</button> <button type="button" class="lab-next" aria-label="Next workflow">→</button></div>
+</div>
+<div class="lab-slides">
+<article class="lab-slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
+<div class="lab-slide-heading"><span class="lab-index">01 / AGENTIC AI</span><h3>AI Research Agent</h3><p>From a research question to a reviewed literature summary.</p></div>
+<ol class="lab-steps"><li><b>Plan</b><p>Break the question into focused searches.</p></li><li><b>Research</b><p>Find and rank relevant papers from arXiv.</p></li><li><b>Review</b><p>Check relevance and identify recurring themes.</p></li><li><b>Write & critique</b><p>Draft a synthesis, then critique and revise it.</p></li></ol>
+<a class="lab-link" href="https://github.com/Jaswanth258/ai-research-agent" target="_blank" rel="noopener noreferrer">Explore the project ↗</a>
+</article>
+<article class="lab-slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+<div class="lab-slide-heading"><span class="lab-index">02 / ONGOING RESEARCH</span><h3>Hallucination Detection</h3><p>Test whether evidence supports the individual claims in a generated response.</p></div>
+<ol class="lab-steps"><li><b>Extract</b><p>Break an AI response into claims.</p></li><li><b>Retrieve</b><p>Find candidate evidence with keyword, semantic or hybrid search.</p></li><li><b>Verify</b><p>Compare each claim with evidence using natural language inference.</p></li><li><b>Evaluate</b><p>Measure retrieval and verdicts, and investigate errors.</p></li></ol>
+<a class="lab-link" href="#research">Explore the research ↓</a>
+</article>
+<article class="lab-slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+<div class="lab-slide-heading"><span class="lab-index">03 / DOCUMENT INTELLIGENCE</span><h3>EPC Intelligence</h3><p>Find relevant engineering specifications and support human review.</p></div>
+<ol class="lab-steps"><li><b>Ingest</b><p>Upload and parse specification documents.</p></li><li><b>Locate</b><p>Identify relevant clause headings for a question.</p></li><li><b>Inspect</b><p>Retrieve the clause text and generate an answer.</p></li><li><b>Review</b><p>Compare submittals with specifications and verify the evidence.</p></li></ol>
+<a class="lab-link" href="https://github.com/Jaswanth258/AI-Data-Centre-EPC-Platform" target="_blank" rel="noopener noreferrer">Explore the project ↗</a>
+</article>
+<article class="lab-slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+<div class="lab-slide-heading"><span class="lab-index">04 / BACKEND SYSTEMS</span><h3>Relay Campaign Events</h3><p>Keep campaign counts consistent when events arrive more than once.</p></div>
+<ol class="lab-steps"><li><b>Receive</b><p>Accept a batch of campaign events.</p></li><li><b>Validate</b><p>Check each event and identify retries or conflicts.</p></li><li><b>Count</b><p>Update totals and unique contacts safely.</p></li><li><b>Report</b><p>Return campaign statistics from the in-memory store.</p></li></ol>
+<a class="lab-link" href="https://github.com/Jaswanth258/relay-campaign-events-submission" target="_blank" rel="noopener noreferrer">Explore the project ↗</a>
+</article>
+</div></div></section>
+<section id="blog"><small>Blog</small><h2>Engineering notes</h2><div id="notes"></div></section>
+<section id="contact"><div><small>Contact</small><h2>Let’s talk.</h2><a href="mailto:jaswanthy258@gmail.com">jaswanthy258@gmail.com ↗</a><p><a id="contact-phone" href="tel:+917989456353">+91 7989456353</a></p></div>
+<form><label>Name<input autocomplete="name" name="name" required maxlength="100"></label>
+<label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+<label>Message<textarea name="message" rows="4" required maxlength="3000"></textarea></label>
+<button class="cta">Send message ↗</button><p class="contact-note">On the published site, this opens your email app with a draft.</p><p role="status"></p></form></section>
+</main><footer><a href="https://github.com/Jaswanth258">GitHub ↗</a><a href="https://www.linkedin.com/in/jaswanthyadavkeerthi07">LinkedIn ↗</a><a href="#top">Back to top ↑</a></footer>
+<dialog id="project-dialog"><button aria-label="Close">×</button><article></article></dialog>
+</body></html>
