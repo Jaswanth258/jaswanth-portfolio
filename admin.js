@@ -119,6 +119,15 @@ function setupSidebar() {
 }
 
 function setupHeaderActions() {
+  document.getElementById('btn-export').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(getData(), null, 2)], {type: 'application/json'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'portfolio-admin-export.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
   document.getElementById('btn-save-all').addEventListener('click', () => {
     saveData(currentData);
     showToast('Saved in this browser. Refresh the portfolio if needed.');

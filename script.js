@@ -264,7 +264,7 @@ function artwork(id){
   };
   return '<svg aria-hidden="true" viewBox="0 0 600 360"><g fill="none" stroke="white" stroke-width="3" stroke-linejoin="round">'+(shapes[id] || '<circle cx="300" cy="180" r="100"/><path d="M235 180h130M300 115v130"/>')+'</g></svg>';
 }
-choices('#filters',Object.fromEntries(['All','AI agents','Full stack','Machine learning','Computer vision','Featured','Backend','Research','Competitions'].map(label=>[label,label])),filter=>{
+choices('#filters',Object.fromEntries(['Featured','All','AI agents','Full stack','Machine learning','Computer vision','Backend','Research','Competitions'].map(label=>[label,label])),filter=>{
   $('#projects').replaceChildren();
   if(filter==='Research'||filter==='All'){
     const link=document.createElement('a');
@@ -274,14 +274,29 @@ choices('#filters',Object.fromEntries(['All','AI agents','Full stack','Machine l
     $('#projects').append(link);
   }
   const legacyCategories = {ai:'AI agents', ml:'Machine learning', fullstack:'Full stack', vision:'Computer vision', tool:'Backend'};
-  for(const p of visible(data.projects)){
+  // Match saved admin entries by name or repository: their IDs may differ from defaults.
+  const featuredOrder = [
+    {id: 1, match: /agentic research|ai-research-agent/i},
+    {id: 5, match: /aadhya|health triage/i},
+    'research',
+    {id: 2, match: /agri\s*yield/i},
+    {id: 10, match: /food.*(calorie|recognition)|prodigy_ml_05/i}
+  ];
+  const entries = filter === 'Featured'
+    ? featuredOrder.map(item => item === 'research'
+      ? {id:'research', title:'Evidence-Grounded Hallucination Detection', badge:'Ongoing research', description:'Investigating how retrieval and evidence verification affect hallucination detection.', tech:[], highlights:[], visible:true}
+      : data.projects.find(project => item.match.test(`${project.title || ''} ${project.github || ''}`))
+        || DEFAULT_DATA.projects.find(project => project.id === item.id)).filter(Boolean)
+    : data.projects;
+  for(const p of visible(entries)){
     const categories = [...(p.categories || []), legacyCategories[p.category], p.badge];
-    if(filter==='Featured' ? p.featured === false : filter!=='All' && !categories.includes(filter)) continue;
+    if(filter!=='Featured' && filter!=='All' && !categories.includes(filter)) continue;
     const b=document.createElement('button');
     b.className='project';
     b.style.setProperty('--tone',['#164631','#98502b','#273353','#742c2c','#222','#456372','#195645','#303c52','#243951','#773929'][p.id-1] || '#164631');
     b.innerHTML='<div class="art">'+artwork(p.id)+'</div>'+escapeHTML(p.title)+' ↗';
     b.onclick=()=>{
+      if (p.id === 'research') { location.hash = 'research'; return; }
       $('#project-dialog article').innerHTML='<small>'+escapeHTML(p.badge)+'</small><h3>'+escapeHTML(p.title)+'</h3><p>'+escapeHTML(p.description || 'Project details coming soon.')+'</p><ul>'+(p.highlights || []).map(t=>'<li>'+escapeHTML(t)+'</li>').join('')+'</ul><p>'+escapeHTML((p.tech || []).join(' · '))+'</p>';
       $('#project-dialog article').insertAdjacentHTML('beforeend',links(p));
       modal.showModal();
@@ -290,7 +305,13 @@ choices('#filters',Object.fromEntries(['All','AI agents','Full stack','Machine l
     const caption=document.createElement('p');
     caption.textContent=p.description || 'Project details coming soon.';
     card.append(b,caption);
-    card.insertAdjacentHTML('beforeend',links(p));
+    if (p.id === 'research') {
+      const researchLink = document.createElement('a');
+      researchLink.href = '#research';
+      researchLink.className = 'lab-link';
+      researchLink.textContent = 'Explore the research ↓';
+      card.append(researchLink);
+    } else card.insertAdjacentHTML('beforeend',links(p));
     $('#projects').append(card);
   }
 });

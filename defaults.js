@@ -102,7 +102,7 @@ const DEFAULT_DATA = {
       "icon": "📁",
       "category": "ai",
       "github": "https://github.com/Jaswanth258/ai-research-agent",
-      "demo": "https://ai-research-agent-mg05.onrender.com/"
+      "demo": "https://jaswanthy07-agenic-research-bot.hf.space/"
     },
     {
       "id": 8,
@@ -121,7 +121,7 @@ const DEFAULT_DATA = {
       "categories": [
         "AI agents"
       ],
-      "featured": true,
+      "featured": false,
       "visible": true,
       "icon": "📁",
       "category": "ai",
@@ -160,11 +160,12 @@ const DEFAULT_DATA = {
       "categories": [
         "Full stack"
       ],
-      "featured": true,
+      "featured": false,
       "visible": true,
       "icon": "📁",
       "category": "fullstack",
-      "github": "https://github.com/Jaswanth258/HMCPortal"
+      "github": "https://github.com/Jaswanth258/HMCPortal",
+      "demo": "https://hmcportal.onrender.com"
     },
     {
       "id": 12,
@@ -254,7 +255,7 @@ const DEFAULT_DATA = {
       "categories": [
         "Machine learning"
       ],
-      "featured": true,
+      "featured": false,
       "visible": true,
       "icon": "📁",
       "category": "ml",
@@ -293,7 +294,7 @@ const DEFAULT_DATA = {
       "categories": [
         "Machine learning"
       ],
-      "featured": true,
+      "featured": false,
       "visible": true,
       "icon": "📁",
       "category": "ml",
@@ -313,20 +314,23 @@ const DEFAULT_DATA = {
         "Estimates depend on the food label and portion size"
       ],
       "categories": [
-        "Computer vision"
+        "Machine learning"
       ],
       "featured": true,
       "visible": true,
       "icon": "📁",
       "category": "vision",
-      "github": "https://github.com/Jaswanth258/PRODIGY_ML_05"
+      "github": "https://github.com/Jaswanth258/PRODIGY_ML_05",
+      "demo": ""
     },
     {
       "id": 16,
       "title": "Hand Gesture Recognition",
-      "badge": "Computer vision",
-      "description": "",
-      "tech": [],
+      "badge": "Deep Learning",
+      "description": "Developed a hand gesture recognition model that can accurately identify and classify 10 different hand gestures from image or video data, enabling gesture-based control systems.\n\n• Dataset Loading: Loaded LeapGestRecog dataset containing 20,000 images from 10 gesture classes; performed image normalization and histogram equalization.\n• Pipeline Implementation: Extracted HOG descriptors and flattened raw pixels; trained a multi-class Random Forest classifier inside a StandardScaler pipeline.\n• Webcam Interface: Built a live camera stream reader using OpenCV with a visual region of interest (ROI) bounding box.\n• Prediction Smoothing: Integrated a double-ended queue (deque) to average prediction probabilities over 5 consecutive frames, eliminating flickering predictions.\n\nSuccessfully compiled a live gesture application running at 30+ FPS, displaying real-time predictions, top-5 confidence breakdowns, and edge-detection feedback within the hand region.\n",
+      "tech": [
+        "Python-PyTorch-OpenCV"
+      ],
       "highlights": [],
       "categories": [
         "Computer vision"
@@ -335,11 +339,12 @@ const DEFAULT_DATA = {
       "visible": true,
       "icon": "📁",
       "category": "vision",
-      "github": "https://github.com/Jaswanth258/PRODIGY_ML_04"
+      "github": "https://github.com/Jaswanth258/PRODIGY_ML_04",
+      "demo": ""
     },
     {
       "id": 5,
-      "title": "Aadhya",
+      "title": "Aadhya Health Triage System",
       "badge": "Research",
       "description": "A research prototype combining language processing, explicit rules and a classifier to explore symptom descriptions.",
       "tech": [
@@ -352,13 +357,14 @@ const DEFAULT_DATA = {
         "No clinical validation. Not for medical decisions."
       ],
       "categories": [
-        "Research"
+        "AI agents"
       ],
-      "featured": false,
+      "featured": true,
       "visible": true,
       "icon": "📁",
       "category": "research",
-      "github": "https://github.com/Jaswanth258/aadhya"
+      "github": "https://github.com/Jaswanth258/aadhya",
+      "demo": "https://aadhya-triage.onrender.com/"
     },
     {
       "id": 7,
@@ -414,17 +420,17 @@ const DEFAULT_DATA = {
       "id": 2,
       "title": "Machine Learning Intern",
       "company": "Prodigy InfoTech",
-      "date": "Jun 2026 — Jul 2026",
+      "date": "Jun 2026 - Jul 2026",
       "points": [
-        "Built a four-class food dataset of 120 images with a stratified 80/20 split.",
-        "Benchmarked Random Forest, SVM and HistGradientBoosting models.",
-        "Built a Flask app with prediction and training endpoints and webcam upload, and extended it with a pretrained Food-101 vision transformer and a nutrition database."
+        "• Built a 4-class food dataset (apple, burger, pizza, salad; 120 images, 30 per class) with a stratified 80/20 split.",
+        "• Benchmarked Random Forest, SVM and HistGradientBoosting;",
+        "• Deployed a Flask app with REST endpoints (/api/predict, /api/train_custom) and webcam upload; extended it with a pretrained ViT (Food-101, 101 classes) and a 95+ entry nutrition database."
       ],
       "visible": true
     },
     {
       "id": 1,
-      "title": "Machine Learning Intern",
+      "title": "AIML Intern",
       "company": "Infosys Springboard — Virtual Internship",
       "date": "Feb 2026 — Mar 2026",
       "points": [
@@ -534,6 +540,14 @@ const DEFAULT_DATA = {
       "issuer": "NPTEL — IIT Madras",
       "icon": "🔬",
       "description": "Neural network architectures, optimization, and training methodologies.",
+      "visible": true
+    },
+    {
+      "id": 8,
+      "title": "NLP ",
+      "issuer": "NPTEL IIIT Kharagpur",
+      "icon": "🏅",
+      "description": "",
       "visible": true
     }
   ],
