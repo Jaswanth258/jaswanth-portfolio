@@ -282,9 +282,36 @@ choices('#filters',Object.fromEntries(['Featured','All','AI agents','Machine lea
     $('#projects').append(card);
   }
 });
-$('form').onsubmit=async event=>{
+if ($('#contact-form').dataset.formspreeId.trim()) {
+  $('.contact-note').textContent = 'Your message will be sent directly.';
+}
+$('#contact-form').onsubmit=async event=>{
   event.preventDefault();
   const form=event.target, button=form.querySelector('button'), status=form.querySelector('[role="status"]');
+  const formId = form.dataset.formspreeId.trim();
+  if (formId) {
+    if (!/^[a-zA-Z0-9]+$/.test(formId)) {
+      status.textContent = 'The contact form is unavailable. Please use the email link instead.';
+      return;
+    }
+    button.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const response = await fetch('https://formspree.io/f/' + formId, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: {'Accept': 'application/json'}
+      });
+      if (!response.ok) throw new Error('Submission failed');
+      status.textContent = 'Message sent. Thank you for getting in touch.';
+      form.reset();
+    } catch {
+      status.textContent = 'Your message could not be sent. Please try again or use the email link.';
+    } finally {
+      button.disabled = false;
+    }
+    return;
+  }
   if (location.hostname.endsWith('.github.io')) {
     const fields = new FormData(form);
     const subject = 'Portfolio inquiry from ' + fields.get('name');
