@@ -416,6 +416,7 @@ function renderProjects(container) {
             <option value="ml" ${p.category==='ml'?'selected':''}>Machine Learning</option>
             <option value="ai" ${p.category==='ai'?'selected':''}>AI / Agents</option>
             <option value="fullstack" ${p.category==='fullstack'?'selected':''}>Full-Stack</option>
+            <option value="vision" ${p.category==='vision'?'selected':''}>Computer Vision</option>
             <option value="tool" ${p.category==='tool'?'selected':''}>Tools</option>
           </select>
         </div>
@@ -431,7 +432,7 @@ function renderProjects(container) {
       p.title = area.querySelector('#edit-title').value;
       p.icon = area.querySelector('#edit-icon').value;
       p.category = area.querySelector('#edit-category').value;
-      p.categories = [{ ai: 'AI agents', ml: 'Machine learning', fullstack: 'Full stack', tool: 'Backend' }[p.category]];
+      p.categories = [{ ai: 'AI agents', ml: 'Machine learning', fullstack: 'Full stack', vision: 'Computer vision', tool: 'Backend' }[p.category]];
       p.badge = area.querySelector('#edit-badge').value;
       p.description = area.querySelector('#edit-desc').value;
       p.tech = area.querySelector('#edit-tech').value.split(',').map(t=>t.trim()).filter(Boolean);
@@ -536,7 +537,7 @@ function renderCertifications(container) {
         </div>
         <div class="item-card-meta">${esc(c.issuer)}</div>
       </div>`,
-    createNew: (id) => ({ id, title: "", issuer: "", icon: "🏅", description: "", visible: true }),
+    createNew: (id) => ({ id, title: "", issuer: "", icon: "🏅", description: "", credentialUrl: "", visible: true }),
     renderEditForm: (c) => `
       <div class="form-row">
         <div class="form-group"><label>Title</label><input type="text" id="edit-title" value="${esc(c.title)}"></div>
@@ -544,12 +545,14 @@ function renderCertifications(container) {
       </div>
       <div class="form-group"><label>Issuer</label><input type="text" id="edit-issuer" value="${esc(c.issuer)}" placeholder="e.g. NPTEL — IIT Madras"></div>
       <div class="form-group"><label>Description</label><textarea id="edit-desc" rows="2">${esc(c.description)}</textarea></div>
+      <div class="form-group"><label for="edit-credential-url">Credential URL</label><input type="url" id="edit-credential-url" value="${esc(c.credentialUrl)}" placeholder="https://..."></div>
     `,
     saveItem: (c, area) => {
       c.title = area.querySelector('#edit-title').value;
       c.icon = area.querySelector('#edit-icon').value;
       c.issuer = area.querySelector('#edit-issuer').value;
       c.description = area.querySelector('#edit-desc').value;
+      c.credentialUrl = area.querySelector('#edit-credential-url').value.trim();
     }
   });
 }

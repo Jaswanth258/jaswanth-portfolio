@@ -180,7 +180,19 @@ for (const item of journeyItems) {
   row.append(date,content);
   $('#history').append(row);
 }
-rows('#awards',visible(data.certifications).map(c=>[c.title,c.issuer+' — '+c.description]));
+for (const certificate of visible(data.certifications)) {
+  rows('#awards', [[certificate.title, [certificate.issuer,certificate.description].filter(Boolean).join(' — ')]]);
+  const url = safeURL(certificate.credentialUrl || '');
+  if (url) {
+    const link = document.createElement('a');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.className = 'credential-link';
+    link.textContent = 'Show credential ↗';
+    $('#awards').lastElementChild.append(link);
+  }
+}
 const defaultNotes = [
  ['How six agents review a research question','A planner splits a question into searches. The researcher gathers papers from arXiv, while the reviewer checks their relevance. The trend analyst looks for recurring ideas. A writer combines the evidence and a critic checks the draft. A useful test is to pick one claim and follow it back to the paper. A fluent summary alone cannot tell you whether that link holds.'],
  ['Why a traffic forecast needs a time split','A random split can put observations from the same week into both training and validation. That makes it hard to tell whether a model can predict a later period. Holding out the latest dates exposes a problem with tree models. Beyond the largest observed time value, the prediction can stay flat. A linear correction can extend a trend, but it also needs testing when the trend reverses.'],
@@ -252,7 +264,7 @@ function artwork(id){
   };
   return '<svg aria-hidden="true" viewBox="0 0 600 360"><g fill="none" stroke="white" stroke-width="3" stroke-linejoin="round">'+(shapes[id] || '<circle cx="300" cy="180" r="100"/><path d="M235 180h130M300 115v130"/>')+'</g></svg>';
 }
-choices('#filters',Object.fromEntries(['Featured','All','AI agents','Machine learning','Computer vision','Backend','Full stack','Research','Competitions'].map(label=>[label,label])),filter=>{
+choices('#filters',Object.fromEntries(['All','AI agents','Full stack','Machine learning','Computer vision','Featured','Backend','Research','Competitions'].map(label=>[label,label])),filter=>{
   $('#projects').replaceChildren();
   if(filter==='Research'||filter==='All'){
     const link=document.createElement('a');
@@ -261,7 +273,7 @@ choices('#filters',Object.fromEntries(['Featured','All','AI agents','Machine lea
     link.textContent='Ongoing research · Evidence-grounded hallucination detection ↓';
     $('#projects').append(link);
   }
-  const legacyCategories = {ai:'AI agents', ml:'Machine learning', fullstack:'Full stack', tool:'Backend'};
+  const legacyCategories = {ai:'AI agents', ml:'Machine learning', fullstack:'Full stack', vision:'Computer vision', tool:'Backend'};
   for(const p of visible(data.projects)){
     const categories = [...(p.categories || []), legacyCategories[p.category], p.badge];
     if(filter==='Featured' ? p.featured === false : filter!=='All' && !categories.includes(filter)) continue;
@@ -270,13 +282,13 @@ choices('#filters',Object.fromEntries(['Featured','All','AI agents','Machine lea
     b.style.setProperty('--tone',['#164631','#98502b','#273353','#742c2c','#222','#456372','#195645','#303c52','#243951','#773929'][p.id-1] || '#164631');
     b.innerHTML='<div class="art">'+artwork(p.id)+'</div>'+escapeHTML(p.title)+' ↗';
     b.onclick=()=>{
-      $('#project-dialog article').innerHTML='<small>'+escapeHTML(p.badge)+'</small><h3>'+escapeHTML(p.title)+'</h3><p>'+escapeHTML(p.description)+'</p><ul>'+(p.highlights || []).map(t=>'<li>'+escapeHTML(t)+'</li>').join('')+'</ul><p>'+escapeHTML((p.tech || []).join(' · '))+'</p>';
+      $('#project-dialog article').innerHTML='<small>'+escapeHTML(p.badge)+'</small><h3>'+escapeHTML(p.title)+'</h3><p>'+escapeHTML(p.description || 'Project details coming soon.')+'</p><ul>'+(p.highlights || []).map(t=>'<li>'+escapeHTML(t)+'</li>').join('')+'</ul><p>'+escapeHTML((p.tech || []).join(' · '))+'</p>';
       $('#project-dialog article').insertAdjacentHTML('beforeend',links(p));
       modal.showModal();
     };
     const card=document.createElement('div');
     const caption=document.createElement('p');
-    caption.textContent=p.description;
+    caption.textContent=p.description || 'Project details coming soon.';
     card.append(b,caption);
     card.insertAdjacentHTML('beforeend',links(p));
     $('#projects').append(card);

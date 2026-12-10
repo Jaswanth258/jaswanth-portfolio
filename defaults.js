@@ -81,7 +81,7 @@ const DEFAULT_DATA = {
   "projects": [
     {
       "id": 1,
-      "title": "AI Research Agent",
+      "title": "Agentic Research Bot",
       "badge": "AI agents",
       "description": "Compare a single research pipeline with a six-agent workflow that reviews papers and revises its draft.",
       "tech": [
@@ -95,14 +95,14 @@ const DEFAULT_DATA = {
         "Checks drafts through a separate critic"
       ],
       "categories": [
-        "AI agents",
-        "Research"
+        "AI agents"
       ],
       "featured": true,
       "visible": true,
       "icon": "📁",
       "category": "ai",
-      "github": "https://github.com/Jaswanth258/ai-research-agent"
+      "github": "https://github.com/Jaswanth258/ai-research-agent",
+      "demo": "https://ai-research-agent-mg05.onrender.com/"
     },
     {
       "id": 8,
@@ -119,8 +119,7 @@ const DEFAULT_DATA = {
         "Links answers to evidence for human review"
       ],
       "categories": [
-        "AI agents",
-        "Full stack"
+        "AI agents"
       ],
       "featured": true,
       "visible": true,
@@ -129,52 +128,114 @@ const DEFAULT_DATA = {
       "github": "https://github.com/Jaswanth258/AI-Data-Centre-EPC-Platform"
     },
     {
-      "id": 5,
-      "title": "Aadhya",
-      "badge": "Research",
-      "description": "A research prototype combining language processing, explicit rules and a classifier to explore symptom descriptions.",
+      "id": 11,
+      "title": "FRIDAY",
+      "badge": "AI agents",
+      "description": "An AI desktop assistant.",
+      "tech": [],
+      "highlights": [],
+      "categories": [
+        "AI agents"
+      ],
+      "featured": false,
+      "visible": true,
+      "icon": "📁",
+      "category": "ai",
+      "github": ""
+    },
+    {
+      "id": 6,
+      "title": "Hall Management Portal",
+      "badge": "Full stack",
+      "description": "A hostel portal with student and administrator views.",
       "tech": [
-        "Python",
-        "FastAPI",
-        "NLP"
+        "HTML",
+        "JavaScript",
+        "Express"
       ],
       "highlights": [
-        "Includes API and scoring tests",
-        "No clinical validation. Not for medical decisions."
+        "Student registration and sign-in",
+        "Administrative fee management"
       ],
       "categories": [
-        "Research",
+        "Full stack"
+      ],
+      "featured": true,
+      "visible": true,
+      "icon": "📁",
+      "category": "fullstack",
+      "github": "https://github.com/Jaswanth258/HMCPortal"
+    },
+    {
+      "id": 12,
+      "title": "Web Price Tracker",
+      "badge": "Full stack",
+      "description": "A tool for tracking product prices.",
+      "tech": [],
+      "highlights": [],
+      "categories": [
+        "Full stack"
+      ],
+      "featured": false,
+      "visible": true,
+      "icon": "📁",
+      "category": "fullstack",
+      "github": ""
+    },
+    {
+      "id": 13,
+      "title": "CivicConnect",
+      "badge": "Full stack",
+      "description": "",
+      "tech": [],
+      "highlights": [],
+      "categories": [
+        "Full stack"
+      ],
+      "featured": false,
+      "visible": true,
+      "icon": "📁",
+      "category": "fullstack",
+      "github": ""
+    },
+    {
+      "id": 14,
+      "title": "FindMyProduct",
+      "badge": "Full stack",
+      "description": "",
+      "tech": [],
+      "highlights": [],
+      "categories": [
+        "Full stack"
+      ],
+      "featured": false,
+      "visible": true,
+      "icon": "📁",
+      "category": "fullstack",
+      "github": ""
+    },
+    {
+      "id": 2,
+      "title": "AgriYield Predictor",
+      "badge": "Machine learning",
+      "description": "Compare crop yield models using environmental and soil data. This internship project is linked to a fork.",
+      "tech": [
+        "FastAPI",
+        "SHAP",
+        "scikit-learn"
+      ],
+      "highlights": [
+        "Selects the best individual pipeline by validation R²",
+        "Explains feature contributions with SHAP"
+      ],
+      "categories": [
         "Machine learning"
       ],
       "featured": true,
       "visible": true,
       "icon": "📁",
-      "category": "ai",
-      "github": "https://github.com/Jaswanth258/aadhya"
-    },
-    {
-      "id": 3,
-      "title": "Traffic Demand Prediction",
-      "badge": "Machine learning",
-      "description": "Forecast demand across grid locations when the test period extends past the training window.",
-      "tech": [
-        "CatBoost",
-        "LightGBM",
-        "Ridge"
-      ],
-      "highlights": [
-        "Public score improved from 83.270 to 91.590",
-        "Documented target leakage in a later experiment"
-      ],
-      "categories": [
-        "Machine learning",
-        "Competitions"
-      ],
-      "featured": true,
-      "visible": true,
-      "icon": "📁",
       "category": "ml",
-      "github": "https://github.com/Jaswanth258/Trafic-Demand-Prediction"
+      "github": "https://github.com/Jaswanth258/AgriYield-Predictor-Forecasting-Crop-Yield-Using-Environmental-and-Soil-Data"
     },
     {
       "id": 4,
@@ -191,14 +252,113 @@ const DEFAULT_DATA = {
         "Compared six submissions on the same competition metric"
       ],
       "categories": [
-        "Machine learning",
-        "Competitions"
+        "Machine learning"
       ],
       "featured": true,
       "visible": true,
       "icon": "📁",
       "category": "ml",
       "github": "https://github.com/Jaswanth258/f1-race-prediction"
+    },
+    {
+      "id": 15,
+      "title": "HDI Predictor",
+      "badge": "Machine learning",
+      "description": "A project exploring Human Development Index prediction.",
+      "tech": [],
+      "highlights": [],
+      "categories": [
+        "Machine learning"
+      ],
+      "featured": false,
+      "visible": true,
+      "icon": "📁",
+      "category": "ml",
+      "github": "https://github.com/Jaswanth258/A-Comprehensive-Measure-of-Well-Being"
+    },
+    {
+      "id": 3,
+      "title": "Traffic Demand Prediction",
+      "badge": "Machine learning",
+      "description": "Forecast demand across grid locations when the test period extends past the training window.",
+      "tech": [
+        "CatBoost",
+        "LightGBM",
+        "Ridge"
+      ],
+      "highlights": [
+        "Public score improved from 83.270 to 91.590",
+        "Documented target leakage in a later experiment"
+      ],
+      "categories": [
+        "Machine learning"
+      ],
+      "featured": true,
+      "visible": true,
+      "icon": "📁",
+      "category": "ml",
+      "github": "https://github.com/Jaswanth258/Trafic-Demand-Prediction"
+    },
+    {
+      "id": 10,
+      "title": "Food Calorie Estimator",
+      "badge": "Computer vision",
+      "description": "Explore food classification and calorie estimates through a web interface.",
+      "tech": [
+        "Python",
+        "Vision Transformer"
+      ],
+      "highlights": [
+        "Includes a custom classifier and a pretrained model path",
+        "Estimates depend on the food label and portion size"
+      ],
+      "categories": [
+        "Computer vision"
+      ],
+      "featured": true,
+      "visible": true,
+      "icon": "📁",
+      "category": "vision",
+      "github": "https://github.com/Jaswanth258/PRODIGY_ML_05"
+    },
+    {
+      "id": 16,
+      "title": "Hand Gesture Recognition",
+      "badge": "Computer vision",
+      "description": "",
+      "tech": [],
+      "highlights": [],
+      "categories": [
+        "Computer vision"
+      ],
+      "featured": false,
+      "visible": true,
+      "icon": "📁",
+      "category": "vision",
+      "github": "https://github.com/Jaswanth258/PRODIGY_ML_04"
+    },
+    {
+      "id": 5,
+      "title": "Aadhya",
+      "badge": "Research",
+      "description": "A research prototype combining language processing, explicit rules and a classifier to explore symptom descriptions.",
+      "tech": [
+        "Python",
+        "FastAPI",
+        "NLP"
+      ],
+      "highlights": [
+        "Includes API and scoring tests",
+        "No clinical validation. Not for medical decisions."
+      ],
+      "categories": [
+        "Research"
+      ],
+      "featured": false,
+      "visible": true,
+      "icon": "📁",
+      "category": "research",
+      "github": "https://github.com/Jaswanth258/aadhya"
     },
     {
       "id": 7,
@@ -219,7 +379,7 @@ const DEFAULT_DATA = {
         "Backend",
         "Systems"
       ],
-      "featured": true,
+      "featured": false,
       "visible": true,
       "icon": "📁",
       "category": "tool",
@@ -228,7 +388,7 @@ const DEFAULT_DATA = {
     {
       "id": 9,
       "title": "Duality · DeepThinkers",
-      "badge": "Computer vision",
+      "badge": "Competitions",
       "description": "Segment off-road scenes pixel by pixel using a U-Net.",
       "tech": [
         "Python",
@@ -240,98 +400,50 @@ const DEFAULT_DATA = {
         "Evaluates class overlap with IoU"
       ],
       "categories": [
-        "Computer vision",
         "Competitions"
       ],
       "featured": false,
       "visible": true,
       "icon": "📁",
-      "category": "ml",
+      "category": "competition",
       "github": "https://github.com/Jaswanth258/Duality_Hackathon_FinalDraft_DeepThinkers"
-    },
-    {
-      "id": 2,
-      "title": "AgriYield Predictor",
-      "badge": "Machine learning",
-      "description": "Compare crop yield models using environmental and soil data. This internship project is linked to a fork.",
-      "tech": [
-        "FastAPI",
-        "SHAP",
-        "scikit-learn"
-      ],
-      "highlights": [
-        "Selects the best individual pipeline by validation R²",
-        "Explains feature contributions with SHAP"
-      ],
-      "categories": [
-        "Machine learning",
-        "Full stack"
-      ],
-      "featured": false,
-      "visible": true,
-      "icon": "📁",
-      "category": "ml",
-      "github": "https://github.com/Jaswanth258/AgriYield-Predictor-Forecasting-Crop-Yield-Using-Environmental-and-Soil-Data"
-    },
-    {
-      "id": 6,
-      "title": "Hall Management Portal",
-      "badge": "Full stack",
-      "description": "A hostel portal with student and administrator views.",
-      "tech": [
-        "HTML",
-        "JavaScript",
-        "Express"
-      ],
-      "highlights": [
-        "Student registration and sign-in",
-        "Administrative fee management"
-      ],
-      "categories": [
-        "Full stack",
-        "Backend"
-      ],
-      "featured": false,
-      "visible": true,
-      "icon": "📁",
-      "category": "fullstack",
-      "github": "https://github.com/Jaswanth258/HMCPortal"
-    },
-    {
-      "id": 10,
-      "title": "Food Calorie Estimator",
-      "badge": "Computer vision",
-      "description": "Explore food classification and calorie estimates through a web interface.",
-      "tech": [
-        "Python",
-        "Vision Transformer"
-      ],
-      "highlights": [
-        "Includes a custom classifier and a pretrained model path",
-        "Estimates depend on the food label and portion size"
-      ],
-      "categories": [
-        "Computer vision",
-        "Full stack"
-      ],
-      "featured": false,
-      "visible": true,
-      "icon": "📁",
-      "category": "ml",
-      "github": "https://github.com/Jaswanth258/PRODIGY_ML_05"
     }
   ],
   "experience": [
     {
+      "id": 2,
+      "title": "Machine Learning Intern",
+      "company": "Prodigy InfoTech",
+      "date": "Jun 2026 — Jul 2026",
+      "points": [
+        "Built a four-class food dataset of 120 images with a stratified 80/20 split.",
+        "Benchmarked Random Forest, SVM and HistGradientBoosting models.",
+        "Built a Flask app with prediction and training endpoints and webcam upload, and extended it with a pretrained Food-101 vision transformer and a nutrition database."
+      ],
+      "visible": true
+    },
+    {
       "id": 1,
-      "title": "ML Intern",
+      "title": "Machine Learning Intern",
       "company": "Infosys Springboard — Virtual Internship",
       "date": "Feb 2026 — Mar 2026",
       "points": [
-        "Compared crop yield models and saved the best-performing pipeline",
-        "Implemented SHAP for model interpretability",
-        "Analyzed soil NPK levels, temperature, and rainfall",
-        "Designed FastAPI backend with weather API integration"
+        "Prepared approximately 50,000 crop records by merging weather and soil data, imputing missing values and addressing outliers.",
+        "Benchmarked four models and tuned XGBoost to R² 0.9382 and RMSE 376.76 on a held-out test split.",
+        "Used SHAP to examine how environmental and regional features influenced predictions.",
+        "Served crop yield predictions through a FastAPI endpoint."
+      ],
+      "visible": true
+    },
+    {
+      "id": 3,
+      "title": "Technical Coordinator",
+      "company": "Department of Computer Science and Engineering, RGUKT RK Valley",
+      "date": "Jul 2024 — Apr 2026",
+      "points": [
+        "Coordinated technical events, workshops and hackathons within the department.",
+        "Managed communication between faculty, student teams and technical clubs.",
+        "Assisted with coding competitions and seminars, and supported students with technical resources and project guidance."
       ],
       "visible": true
     }
@@ -366,6 +478,32 @@ const DEFAULT_DATA = {
     }
   ],
   "certifications": [
+    {
+      "id": 5,
+      "title": "JPMorganChase — Software Engineering Job Simulation",
+      "issuer": "Forage · Feb 2026",
+      "icon": "📜",
+      "description": "Credential ID: xgh28YKNBgvWvrLmA. Skills include REST APIs and Spring Framework.",
+      "credentialUrl": "https://www.theforage.com/completion-certificates/Sj7temL583QAYpHXD/E6McHJDKsQYh79moz_Sj7temL583QAYpHXD_69521555beda68c473c7f1e6_1771008634711_completion_certificate.pdf",
+      "visible": true
+    },
+    {
+      "id": 6,
+      "title": "Prompt Engineering & Programming with OpenAI",
+      "issuer": "Columbia+ · Nov 2025",
+      "icon": "📜",
+      "description": "Credential ID: 166087290.",
+      "credentialUrl": "https://badges.plus.columbia.edu/1826091f-171e-43fb-8af2-49e0f44ff7e4",
+      "visible": true
+    },
+    {
+      "id": 7,
+      "title": "Prompt Engineering & Programming with OpenAI",
+      "issuer": "Columbia+ · Nov 2025",
+      "icon": "📜",
+      "description": "Credential ID: 166087027.",
+      "visible": true
+    },
     {
       "id": 1,
       "title": "Google Cloud Arcade — Legend Tier",

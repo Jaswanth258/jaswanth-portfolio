@@ -47,6 +47,7 @@ section{padding:7vw 7%;border-top:1px solid #80808050}
 .links .demo-link:hover{transform:translateY(-2px);opacity:.85}
 .links .source-link{align-self:center}
 #results details:first-child{border-top:0}
+.credential-link{display:inline-block;margin-top:.5rem;text-decoration:underline;text-underline-offset:4px;font-weight:bold}
 .project:is(:hover,:focus-visible) svg{transform:scale(1.09)}
 p{max-width:65ch;font-size:clamp(17px,1.45vw,23px);line-height:1.6}
 details{border-top:1px solid #80808065;padding:22px 0}
