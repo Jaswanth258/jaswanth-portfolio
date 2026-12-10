@@ -236,7 +236,8 @@ const DEFAULT_DATA = {
       "visible": true,
       "icon": "📁",
       "category": "ml",
-      "github": "https://github.com/Jaswanth258/AgriYield-Predictor-Forecasting-Crop-Yield-Using-Environmental-and-Soil-Data"
+      "github": "https://github.com/Jaswanth258/AgriYield-Predictor-Forecasting-Crop-Yield-Using-Environmental-and-Soil-Data",
+      "demo": "https://agriyield-predictor-forecasting-crop.onrender.com"
     },
     {
       "id": 4,

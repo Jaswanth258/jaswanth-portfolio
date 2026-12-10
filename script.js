@@ -229,10 +229,25 @@ const modal=$('#project-dialog');
 $('#project-dialog button').onclick=()=>modal.close();
 const github='https://github.com/Jaswanth258/';
 const sources={8:'AI-Data-Centre-EPC-Platform',5:'aadhya',7:'relay-campaign-events-submission',9:'Duality_Hackathon_FinalDraft_DeepThinkers',10:'PRODIGY_ML_05',1:'ai-research-agent',2:'AgriYield-Predictor-Forecasting-Crop-Yield-Using-Environmental-and-Soil-Data',3:'Trafic-Demand-Prediction',4:'f1-race-prediction',6:'HMCPortal'};
-const demos={2:'https://agriyield-predictor-forecasting-crop.onrender.com'};
+function matchingDefaultProject(project) {
+  const name = String(project.title || '').trim().toLowerCase();
+  if (/^(ai research agent|agentic research bot)$/.test(name)) return DEFAULT_DATA.projects.find(p => p.title === 'Agentic Research Bot');
+  if (/^aadhya(?: health triage system)?$/.test(name)) return DEFAULT_DATA.projects.find(p => p.title === 'Aadhya Health Triage System');
+  return DEFAULT_DATA.projects.find(p => p.title.trim().toLowerCase() === name);
+}
+function repositoryURL(value) {
+  const url = safeURL(value);
+  if (!url) return '';
+  const parsed = new URL(url);
+  if (parsed.hostname.toLowerCase() === 'github.com' && parsed.pathname.split('/').filter(Boolean).length < 2) return '';
+  return url;
+}
 function links(project){
-  const source = safeURL(project.github || '');
-  const demo = safeURL(project.demo ?? (project.id === 2 && source.endsWith('/'+sources[2]) ? demos[2] : ''));
+  const fallback = matchingDefaultProject(project);
+  const source = repositoryURL(project.github) || repositoryURL(fallback?.github);
+  let demo = safeURL(project.demo);
+  if (fallback?.title === 'Agentic Research Bot' && demo === 'https://ai-research-agent-mg05.onrender.com/') demo = '';
+  if (!demo && ['Agentic Research Bot', 'AgriYield Predictor'].includes(fallback?.title)) demo = safeURL(fallback.demo);
   return '<div class="links">'+(demo?'<a class="demo-link" target="_blank" rel="noopener noreferrer" href="'+escapeHTML(demo)+'">Live demo ↗</a>':'')+
     (source?'<a class="source-link" target="_blank" rel="noopener noreferrer" href="'+escapeHTML(source)+'">Source code ↗</a>':'')+'</div>';
 }
