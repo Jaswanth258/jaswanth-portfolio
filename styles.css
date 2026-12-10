@@ -187,4 +187,55 @@ header{flex-wrap:nowrap}.hero{height:800px;max-height:none}
 .services-cta{display:inline-block;border-bottom:1px solid var(--accent);padding:.5rem 0;font-weight:bold}
 @media(max-width:760px){.services-intro,.approach-heading{grid-template-columns:1fr;gap:1rem}.service-list{grid-template-columns:1fr;margin:2.5rem 0 4rem}.service-list article{min-height:0}.service-list h3{margin:1.5rem 0 1rem}.approach-steps,.principles-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.principles{padding-top:3rem}}
 @media(max-width:400px){.approach-steps,.principles-grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Direct navigation, role ticker and journey */
+header{flex-wrap:wrap}
+.header-nav{display:flex;order:0;flex:1;min-width:0;gap:1rem;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin:0 1rem;padding:.6rem 0;scrollbar-width:thin;font-size:11px;white-space:nowrap}
+.header-nav a{flex:none}
+header select{margin-left:0}
+.roles-banner{display:flex;align-items:center;gap:1rem;padding:.8rem 0 .8rem 1rem;overflow:hidden}
+.roles-ticker{overflow:hidden;flex:1;min-width:0}
+.roles-track{display:flex;width:max-content;animation:roles-roll 38s linear infinite}
+.roles-track.is-paused{animation-play-state:paused}
+.roles-list{flex:none;display:flex;flex-direction:row;gap:0;margin:0;padding:0}
+.roles-list li{display:flex;align-items:center;font-size:clamp(16px,1.7vw,23px);letter-spacing:-.03em;font-weight:700}
+.roles-list li+li:before,.roles-list li:first-child:before{content:'✦';display:inline-block;margin:0 1.1rem;font-size:.55em;color:#a7c9b1}
+.ticker-toggle{flex:none;margin-right:1rem;padding:5px 10px;color:#f3f4ed;font:700 11px monospace}
+@keyframes roles-roll{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+#journey,#achievements{background:var(--paper);color:var(--dark);--accent:#17291e;--bg:white}
+#history{border-top:1px solid #17291e55}
+.timeline-row{display:grid;grid-template-columns:minmax(150px,28%) 1fr;gap:2.5rem;padding:2rem 0;border-bottom:1px solid #17291e55}
+.timeline-date{font:700 13px monospace;letter-spacing:.04em}
+.timeline-content{border-left:2px solid #3c6c50;padding-left:2rem;position:relative}
+.timeline-content:before{content:'';position:absolute;left:-6px;top:0;width:10px;height:10px;background:#3c6c50;border-radius:50%}
+.timeline-type{font:700 11px monospace;text-transform:uppercase;letter-spacing:.1em}
+.timeline-content h3{font-size:clamp(24px,3vw,38px);margin:.8rem 0}
+.timeline-content p{font-size:16px;line-height:1.6;margin:.7rem 0}
+.timeline-org{font-weight:bold}
+.journey-undated{font-size:14px}
+@media(max-width:760px){header{gap:.6rem}.header-nav{order:4;flex:0 0 100%;width:100%;margin:0;gap:1rem;justify-content:flex-start}.roles-banner{padding:.7rem 0 .7rem .5rem}.roles-list{flex-direction:row;align-items:center;gap:0}.roles-list li{font-size:19px}.roles-list li+li:before{content:'✦'}.timeline-row{grid-template-columns:minmax(92px,31%) 1fr;gap:1rem}.timeline-content{padding-left:1.2rem}.timeline-date{font-size:11px;line-height:1.5}}
+/* Keep dates close to a continuous timeline and give details room to breathe. */
+#history{position:relative}
+#history:before{content:'';position:absolute;top:2.5rem;bottom:2.5rem;left:232px;width:2px;background:#568167}
+.timeline-row{grid-template-columns:200px minmax(0,1fr);gap:32px;padding:2rem 0}
+.timeline-date{font:600 15px/1.5 Arial,sans-serif;letter-spacing:0;color:#345a43}
+.timeline-content{border:0;padding-left:2rem}
+.timeline-content:before{left:-4px;top:4px}
+.timeline-content h3{font-size:clamp(24px,2.3vw,34px);line-height:1.15;letter-spacing:-.04em;margin:.55rem 0}
+.timeline-type{color:#345a43}
+.timeline-content p,.timeline-points{max-width:65ch;font:16px/1.65 Arial,sans-serif}
+.timeline-org{margin:.4rem 0 1rem!important}
+.timeline-points{padding-left:1.2rem;margin:.8rem 0 0}
+.timeline-points li{padding-left:.3rem;margin:.35rem 0}
+.timeline-points li::marker{color:#568167}
+.timeline-score{font-weight:700}
+.timeline-coursework{margin-top:.3rem!important}
+@media(max-width:600px){#history:before{left:5px;top:2rem;bottom:2rem}.timeline-row{display:block;padding:1.5rem 0 1.5rem 1.6rem}.timeline-date{font-size:14px;margin-bottom:.8rem}.timeline-content{padding:0}.timeline-content:before{left:calc(-1.6rem + 1px);top:-2.1rem}.timeline-content h3{font-size:25px}.timeline-content p,.timeline-points{font-size:16px}}
+/* Scroll reveals move in from the edge from which the visitor arrives. */
+.scroll-reveal{--reveal-x:0px;transition:opacity .55s ease,translate .55s cubic-bezier(.2,.7,.2,1)}
+.service-list article.scroll-reveal,.principles-grid article.scroll-reveal,.experiments figure.scroll-reveal,#projects>div.scroll-reveal{--reveal-x:-24px}
+.service-list article.scroll-reveal:nth-child(even),.principles-grid article.scroll-reveal:nth-child(even),.experiments figure.scroll-reveal:nth-child(even),#projects>div.scroll-reveal:nth-child(even){--reveal-x:24px}
+.scroll-reveal.reveal-below{opacity:0;translate:var(--reveal-x) 28px}
+.scroll-reveal.reveal-above{opacity:0;translate:var(--reveal-x) -28px}
+.scroll-reveal:focus-within{opacity:1;translate:0 0}
+@media(prefers-reduced-motion:reduce){.roles-ticker{overflow-x:auto}.roles-track{animation:none;transform:none}.roles-list+ .roles-list{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.scroll-reveal{opacity:1!important;translate:none!important}}

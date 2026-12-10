@@ -44,6 +44,25 @@ siteMenu.addEventListener('click', event => { if (event.target === siteMenu) sit
 const badge = $('.identity-badge');
 const badgeMotion = $('.badge-motion');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const tickerToggle = $('.ticker-toggle');
+const tickerTrack = $('.roles-track');
+function syncTicker() {
+  if (reducedMotion.matches) {
+    tickerTrack.classList.add('is-paused');
+    tickerToggle.hidden = true;
+  } else {
+    tickerToggle.hidden = false;
+    const paused = tickerToggle.getAttribute('aria-pressed') === 'true';
+    tickerTrack.classList.toggle('is-paused', paused);
+    tickerToggle.textContent = paused ? 'Play' : 'Pause';
+  }
+}
+tickerToggle.addEventListener('click', () => {
+  tickerToggle.setAttribute('aria-pressed', tickerToggle.getAttribute('aria-pressed') !== 'true');
+  syncTicker();
+});
+reducedMotion.addEventListener('change', syncTicker);
+syncTicker();
 let angle = 0, velocity = 0, dragging = false, startX = 0, startAngle = 0, frame = 0;
 function renderBadge() {
   badgeMotion.style.transform = 'rotate(' + angle + 'deg)';
@@ -109,8 +128,58 @@ function rows(target, entries) {
   }
 }
 rows('#skills',visible(data.skills).map(s=>[s.title,(s.tags || []).join(' · ')]));
-rows('#history',[...visible(data.experience).map(e=>[e.title+' · '+e.company,e.date+' — '+(e.points || []).join('. ')]),
- ...visible(data.education).map(e=>[e.title,e.institution+' · '+e.date+' · '+e.gpa])]);
+const journeyItems = [
+  ...visible(data.experience).map(item => ({...item, kind:'Experience', organization:item.company})),
+  ...visible(data.education).map(item => ({...item, kind:'Education', organization:item.institution}))
+];
+journeyItems.sort((a,b) => {
+  const year = item => Number(String(item.date || '').match(/\b(?:19|20)\d{2}\b/)?.[0] || 0);
+  return year(b) - year(a);
+});
+for (const item of journeyItems) {
+  const row = document.createElement('article');
+  row.className = 'timeline-row';
+  const date = document.createElement('div');
+  date.className = 'timeline-date';
+  date.textContent = item.date || 'Date to be added';
+  const content = document.createElement('div');
+  content.className = 'timeline-content';
+  const type = document.createElement('span');
+  type.className = 'timeline-type';
+  type.textContent = item.kind;
+  const title = document.createElement('h3');
+  title.textContent = item.title || '';
+  const organization = document.createElement('p');
+  organization.className = 'timeline-org';
+  organization.textContent = item.organization || '';
+  content.append(type,title,organization);
+  if (item.kind === 'Experience' && Array.isArray(item.points) && item.points.length) {
+    const list = document.createElement('ul');
+    list.className = 'timeline-points';
+    for (const point of item.points.filter(Boolean)) {
+      const entry = document.createElement('li');
+      entry.textContent = point;
+      list.append(entry);
+    }
+    content.append(list);
+  }
+  if (item.kind === 'Education') {
+    if (item.gpa) {
+      const score = document.createElement('p');
+      score.className = 'timeline-score';
+      score.textContent = item.gpa;
+      content.append(score);
+    }
+    if (item.details) {
+      const coursework = document.createElement('p');
+      coursework.className = 'timeline-coursework';
+      coursework.textContent = 'Relevant coursework: ' + item.details;
+      content.append(coursework);
+    }
+  }
+  row.append(date,content);
+  $('#history').append(row);
+}
 rows('#awards',visible(data.certifications).map(c=>[c.title,c.issuer+' — '+c.description]));
 const defaultNotes = [
  ['How six agents review a research question','A planner splits a question into searches. The researcher gathers papers from arXiv, while the reviewer checks their relevance. The trend analyst looks for recurring ideas. A writer combines the evidence and a critic checks the draft. A useful test is to pick one claim and follow it back to the paper. A fluent summary alone cannot tell you whether that link holds.'],
@@ -234,4 +303,35 @@ $('form').onsubmit=async event=>{
   } catch {status.textContent='Could not save your message. Please use the email link instead.';}
   finally {button.disabled=false;}
 };
+
+// Reveal items as they enter from either edge of the viewport.
+if ('IntersectionObserver' in window) {
+  const selector = 'main section > small, main section > h2, .services-intro, .service-list article, .approach, .principles-grid article, .experiments figure, .timeline-row, #skills details, #awards details, #notes details, #projects > div, #contact > div, #contact > form, .lab-carousel';
+  const observed = new WeakSet();
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const element = entry.target;
+      if (entry.isIntersecting) {
+        element.classList.remove('reveal-above', 'reveal-below');
+      } else {
+        const rect = entry.boundingClientRect;
+        element.classList.toggle('reveal-above', rect.bottom <= 0);
+        element.classList.toggle('reveal-below', rect.top >= window.innerHeight);
+      }
+    }
+  }, {threshold: 0});
+  function observeReveals(root = document) {
+    root.querySelectorAll(selector).forEach(element => {
+      if (observed.has(element)) return;
+      observed.add(element);
+      const rect = element.getBoundingClientRect();
+      if (rect.top >= window.innerHeight) element.classList.add('reveal-below');
+      else if (rect.bottom <= 0) element.classList.add('reveal-above');
+      element.classList.add('scroll-reveal');
+      observer.observe(element);
+    });
+  }
+  observeReveals();
+  new MutationObserver(() => observeReveals($('#projects'))).observe($('#projects'), {childList:true});
+}
 

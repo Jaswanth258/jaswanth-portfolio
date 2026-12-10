@@ -11,11 +11,12 @@
 </head>
 <body id="top">
 <header><a class="logo" href="#top">JYK<span>.</span></a>
+<nav class="header-nav" aria-label="Portfolio sections"><a href="#top">Home</a><a href="#about">About</a><a href="#journey">Journey</a><a href="#work">Work</a><a href="#research">Research</a><a href="#services">Services</a><a href="#lab">Lab</a><a href="#achievements">Achievements</a><a href="#blog">Blog</a><a href="#contact">Contact</a></nav>
 <select aria-label="Theme"><option value="doom">Doom</option><option value="ember">Ember</option><option value="ivory">Ivory</option></select>
 <button class="menu-toggle" type="button" aria-haspopup="dialog" aria-controls="site-menu">Menu <span aria-hidden="true">☰</span></button></header>
 <dialog id="site-menu" aria-labelledby="menu-title">
 <div class="menu-panel"><div class="menu-top"><span id="menu-title">JYK / MENU</span><button type="button" class="menu-close" aria-label="Close menu">Close ×</button></div>
-<nav class="menu-links" aria-label="Main navigation"><a href="#work">Work <span>01</span></a><a href="#services">Services <span>02</span></a><a href="#research">Research <span>03</span></a><a href="#journey">Journey <span>04</span></a><a href="#lab">Lab <span>05</span></a><a href="#blog">Writing <span>06</span></a><a href="#about">About <span>07</span></a><a href="#contact">Contact <span>08</span></a></nav>
+<nav class="menu-links" aria-label="Main navigation"><a href="#top">Home <span>01</span></a><a href="#about">About <span>02</span></a><a href="#journey">Journey <span>03</span></a><a href="#work">Work <span>04</span></a><a href="#research">Research <span>05</span></a><a href="#services">Services <span>06</span></a><a href="#lab">Lab <span>07</span></a><a href="#achievements">Achievements <span>08</span></a><a href="#blog">Blog <span>09</span></a><a href="#contact">Contact <span>10</span></a></nav>
 <p>Have an idea? <a href="#contact">Let’s connect ↗</a></p></div></dialog>
 <main>
 <div class="hero">
@@ -37,10 +38,43 @@
 <p class="drag-hint">DRAG TO EXPLORE <span aria-hidden="true">↗</span></p>
 </div></div>
 <section class="roles-banner" aria-label="Engineering roles">
-<p class="roles-label">Areas of focus <span aria-hidden="true">↘</span></p>
-<ul class="roles-list"><li>AI Engineer</li><li>ML Engineer</li><li>DL Engineer</li></ul>
+<div class="roles-ticker" aria-label="AI Engineer, ML Engineer, DL Engineer, Agentic AI Engineer, Backend Engineer, Software Engineer">
+<div class="roles-track" aria-hidden="true">
+<ul class="roles-list"><li>AI Engineer</li><li>ML Engineer</li><li>DL Engineer</li><li>Agentic AI Engineer</li><li>Backend Engineer</li><li>Software Engineer</li></ul>
+<ul class="roles-list"><li>AI Engineer</li><li>ML Engineer</li><li>DL Engineer</li><li>Agentic AI Engineer</li><li>Backend Engineer</li><li>Software Engineer</li></ul>
+</div></div><button class="ticker-toggle" type="button" aria-pressed="false">Pause</button>
+</section>
+<section id="about"><small>About me</small><h2 id="about-name">Jaswanth Yadav Keerthi</h2>
+<p id="about-bio">I’m a final-year computer science student at RGUKT, RK Valley. I like working on the parts of AI systems that are easy to miss in a demo. How do you check a research summary? What happens when a forecast has to go beyond the training data?</p>
+<div id="about-stats" class="about-stats"></div>
+<div id="skills"></div></section>
+<section id="journey"><small>Journey</small><h2>Experience & education</h2><div id="history"></div>
+<h3>Competitions</h3><p class="journey-undated">Competition dates to be added.</p><div id="results"></div>
 </section>
 <section id="work"><small>Portfolio</small><h2>Selected work</h2><div id="filters"></div><div id="projects"></div></section>
+<section id="research" aria-labelledby="research-title">
+<small>Ongoing research · EAG-Verifier</small>
+<h2 id="research-title">Detecting hallucinations in AI-generated text</h2>
+<p>When a model makes a claim, can we find the right passage and tell whether it supports the claim, contradicts it, or leaves the question open? I’m testing those two steps separately.</p>
+<div class="experiments">
+<figure>
+<figcaption>How often did the right evidence rank first?</figcaption>
+<p>FEVER · Recall@1 across 300 verifiable claims</p>
+<div style="--score:45.67%">BM25 <b>45.67%</b></div>
+<div style="--score:46.67%">Dense retrieval <b>46.67%</b></div>
+<div style="--score:52%">Hybrid retrieval <b>52.00%</b></div>
+<div style="--score:42%">Hybrid + reranker <b>42.00%</b></div>
+<p>Combining keyword and semantic search put the right passage first for 156 claims. Adding a reranker dropped that count to 126.</p>
+</figure>
+<figure>
+<figcaption>When should a verifier withhold judgment?</figcaption>
+<p>RAGTruth · 6,844 sentence claims from 900 responses</p>
+<strong>−7.88 pp</strong>
+<p>Change in classification accuracy after adding an evidence check. The check made the verifier withhold judgment on 830 claims. In this experiment, the extra caution hurt overall accuracy.</p>
+<details><summary>How I tested it</summary><p>I compared the same verifier with and without a rule that checks how much of the claim the evidence covers, how far apart retrieval scores are and how uncertain the inference model is. I grouped responses by their 150 source documents when estimating uncertainty.</p></details>
+</figure>
+</div>
+</section>
 <section id="services" aria-labelledby="services-heading">
 <small>What I can do</small>
 <div class="services-intro"><h2 id="services-heading">From a question<br>to something useful.</h2><p>I work across AI, machine learning and software engineering, turning ideas and data into systems people can explore and use.</p></div>
@@ -66,36 +100,6 @@
 <article><h4>Stay curious</h4><p>Learn from failures, share limitations and keep improving the work.</p></article>
 </div><a class="services-cta" href="#contact">Have a problem in mind? Let’s talk ↗</a>
 </div></section>
-<section id="research" aria-labelledby="research-title">
-<small>Ongoing research · EAG-Verifier</small>
-<h2 id="research-title">Detecting hallucinations in AI-generated text</h2>
-<p>When a model makes a claim, can we find the right passage and tell whether it supports the claim, contradicts it, or leaves the question open? I’m testing those two steps separately.</p>
-<div class="experiments">
-<figure>
-<figcaption>How often did the right evidence rank first?</figcaption>
-<p>FEVER · Recall@1 across 300 verifiable claims</p>
-<div style="--score:45.67%">BM25 <b>45.67%</b></div>
-<div style="--score:46.67%">Dense retrieval <b>46.67%</b></div>
-<div style="--score:52%">Hybrid retrieval <b>52.00%</b></div>
-<div style="--score:42%">Hybrid + reranker <b>42.00%</b></div>
-<p>Combining keyword and semantic search put the right passage first for 156 claims. Adding a reranker dropped that count to 126.</p>
-</figure>
-<figure>
-<figcaption>When should a verifier withhold judgment?</figcaption>
-<p>RAGTruth · 6,844 sentence claims from 900 responses</p>
-<strong>−7.88 pp</strong>
-<p>Change in classification accuracy after adding an evidence check. The check made the verifier withhold judgment on 830 claims. In this experiment, the extra caution hurt overall accuracy.</p>
-<details><summary>How I tested it</summary><p>I compared the same verifier with and without a rule that checks how much of the claim the evidence covers, how far apart retrieval scores are and how uncertain the inference model is. I grouped responses by their 150 source documents when estimating uncertainty.</p></details>
-</figure>
-</div>
-</section>
-<section id="about"><small>About me</small><h2 id="about-name">Jaswanth Yadav Keerthi</h2>
-<p id="about-bio">I’m a final-year computer science student at RGUKT, RK Valley. I like working on the parts of AI systems that are easy to miss in a demo. How do you check a research summary? What happens when a forecast has to go beyond the training data?</p>
-<div id="about-stats" class="about-stats"></div>
-<div id="skills"></div></section>
-<section id="journey"><small>Journey</small><h2>Experience & education</h2><div id="history"></div>
-<h3>Competitions & achievements</h3><div id="results"></div>
-<h3>Certifications</h3><div id="awards"></div></section>
 <section id="lab" aria-labelledby="lab-heading">
 <small>Engineering lab</small><h2 id="lab-heading">How things work.</h2>
 <p>Explore the steps behind a few of my projects.</p>
@@ -126,6 +130,7 @@
 <a class="lab-link" href="https://github.com/Jaswanth258/relay-campaign-events-submission" target="_blank" rel="noopener noreferrer">Explore the project ↗</a>
 </article>
 </div></div></section>
+<section id="achievements"><small>Recognition</small><h2>Achievements &amp; certifications</h2><div id="awards"></div></section>
 <section id="blog"><small>Blog</small><h2>Engineering notes</h2><div id="notes"></div></section>
 <section id="contact"><div><small>Contact</small><h2>Let’s talk.</h2><a href="mailto:jaswanthy258@gmail.com">jaswanthy258@gmail.com ↗</a><p><a id="contact-phone" href="tel:+917989456353">+91 7989456353</a></p></div>
 <form><label>Name<input autocomplete="name" name="name" required maxlength="100"></label>
