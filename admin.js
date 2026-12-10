@@ -14,13 +14,7 @@ function getData() {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored) {
       const saved = JSON.parse(stored);
-      const data = { ...structuredClone(DEFAULT_DATA), ...saved };
-      data.about = { ...structuredClone(DEFAULT_DATA.about), ...saved.about };
-      data.contact = { ...structuredClone(DEFAULT_DATA.contact), ...saved.contact };
-      for (const key of ['skills', 'projects', 'experience', 'education', 'certifications', 'blog']) {
-        if (!Array.isArray(data[key])) data[key] = structuredClone(DEFAULT_DATA[key]);
-      }
-      return data;
+      return mergePortfolioData(structuredClone(DEFAULT_DATA), saved);
     }
   } catch (e) { console.error('Error reading data:', e); }
   return JSON.parse(JSON.stringify(DEFAULT_DATA));

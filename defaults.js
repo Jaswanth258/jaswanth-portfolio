@@ -315,6 +315,7 @@ const DEFAULT_DATA = {
         "Estimates depend on the food label and portion size"
       ],
       "categories": [
+        "Computer vision",
         "Machine learning"
       ],
       "featured": true,

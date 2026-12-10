@@ -1,12 +1,7 @@
 const $ = selector => document.querySelector(selector);
 let savedData = {};
 try { savedData = JSON.parse(localStorage.getItem('portfolio_data') || '{}') || {}; } catch {}
-const data = {...DEFAULT_DATA, ...savedData};
-for (const key of ['skills', 'projects', 'experience', 'education', 'certifications', 'blog']) {
-  if (!Array.isArray(data[key])) data[key] = DEFAULT_DATA[key];
-}
-data.about = {...DEFAULT_DATA.about, ...data.about};
-data.contact = {...DEFAULT_DATA.contact, ...data.contact};
+const data = mergePortfolioData(DEFAULT_DATA, savedData);
 const visible = items => items.filter(item => item.visible !== false);
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 function safeURL(value) {
@@ -158,7 +153,7 @@ for (const item of journeyItems) {
     list.className = 'timeline-points';
     for (const point of item.points.filter(Boolean)) {
       const entry = document.createElement('li');
-      entry.textContent = point;
+      entry.textContent = String(point).replace(/^\s*[•▪]\s*/, '');
       list.append(entry);
     }
     content.append(list);
