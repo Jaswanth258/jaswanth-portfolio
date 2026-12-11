@@ -203,6 +203,19 @@ header select{margin-left:0}
 .ticker-toggle{flex:none;margin-right:1rem;padding:5px 10px;color:#f3f4ed;font:700 11px monospace}
 @keyframes roles-roll{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 #journey,#achievements{background:var(--paper);color:var(--dark);--accent:#17291e;--bg:white}
+.recognition-heading{display:flex;align-items:baseline;gap:1.5rem;margin:4rem 0 1.5rem;border-bottom:1px solid #17291e55;padding-bottom:1rem}
+.recognition-heading span,.achievement-grid small,.credential-card small{font:700 11px/1.5 monospace;letter-spacing:.08em;text-transform:uppercase}
+.recognition-heading h3{font-size:clamp(25px,3vw,40px);margin:0}
+.achievement-grid,.credential-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.achievement-grid article,.credential-card{min-width:0;padding:1.5rem;border:1px solid #294b3655;border-radius:4px;transition:transform .2s ease,box-shadow .2s ease}
+.achievement-grid article{background:#193c2a;color:#f2f4e9;min-height:210px;display:flex;flex-direction:column;align-items:flex-start}
+.achievement-grid small{color:#bad1bd}.achievement-grid strong{display:block;font-size:clamp(25px,2.5vw,38px);line-height:1.1;margin:1.5rem 0 .5rem;color:#e7a16e}
+.achievement-grid p,.credential-card p{font:15px/1.5 Arial,sans-serif;margin:.5rem 0}
+.achievement-grid article:hover,.credential-card:hover{transform:translateY(-4px);box-shadow:0 8px 22px #16291d22}
+.credential-card{background:#f8faf5;display:flex;flex-direction:column;align-items:flex-start;gap:.65rem}
+.credential-card small{color:#496750}.credential-card h4{font-size:19px;line-height:1.25;margin:0}.credential-card .credential-link{margin-top:auto;color:#964822;font-weight:700}
+@media(max-width:900px){.achievement-grid,.credential-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.achievement-grid,.credential-grid{grid-template-columns:1fr}.recognition-heading{display:block}.recognition-heading h3{margin-top:.5rem}}
 #history{border-top:1px solid #17291e55}
 .timeline-row{display:grid;grid-template-columns:minmax(150px,28%) 1fr;gap:2.5rem;padding:2rem 0;border-bottom:1px solid #17291e55}
 .timeline-date{font:700 13px monospace;letter-spacing:.04em}

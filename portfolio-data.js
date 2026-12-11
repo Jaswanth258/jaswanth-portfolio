@@ -1,5 +1,5 @@
 // Upgrade older browser snapshots without replacing the owner's saved edits.
-const PORTFOLIO_CONTENT_VERSION = 1;
+const PORTFOLIO_CONTENT_VERSION = 2;
 function mergePortfolioData(defaults, saved) {
   const data = {...defaults, ...saved};
   for (const key of ['skills', 'projects', 'experience', 'education', 'certifications', 'blog']) {

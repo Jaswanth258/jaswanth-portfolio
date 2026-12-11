@@ -254,7 +254,8 @@ const DEFAULT_DATA = {
         "Compared six submissions on the same competition metric"
       ],
       "categories": [
-        "Machine learning"
+        "Machine learning",
+        "Competitions"
       ],
       "featured": false,
       "visible": true,
@@ -293,7 +294,8 @@ const DEFAULT_DATA = {
         "Documented target leakage in a later experiment"
       ],
       "categories": [
-        "Machine learning"
+        "Machine learning",
+        "Competitions"
       ],
       "featured": false,
       "visible": true,
@@ -359,7 +361,8 @@ const DEFAULT_DATA = {
         "No clinical validation. Not for medical decisions."
       ],
       "categories": [
-        "AI agents"
+        "AI agents",
+        "Competitions"
       ],
       "featured": true,
       "visible": true,
@@ -549,6 +552,20 @@ const DEFAULT_DATA = {
       "title": "NLP ",
       "issuer": "NPTEL IIIT Kharagpur",
       "icon": "🏅",
+      "description": "",
+      "visible": true
+    },
+    {
+      "id": 9,
+      "title": "Computer Vision",
+      "issuer": "NPTEL",
+      "description": "",
+      "visible": true
+    },
+    {
+      "id": 10,
+      "title": "Aspire Leaders Program 2025",
+      "issuer": "Aspire Leaders Program",
       "description": "",
       "visible": true
     }

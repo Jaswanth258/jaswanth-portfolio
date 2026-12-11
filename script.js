@@ -176,7 +176,15 @@ for (const item of journeyItems) {
   $('#history').append(row);
 }
 for (const certificate of visible(data.certifications)) {
-  rows('#awards', [[certificate.title, [certificate.issuer,certificate.description].filter(Boolean).join(' — ')]]);
+  if (/google cloud arcade/i.test(certificate.title)) continue;
+  const card = document.createElement('article');
+  card.className = 'credential-card';
+  const issuer = document.createElement('small');
+  issuer.textContent = certificate.issuer || 'Credential';
+  const title = document.createElement('h4');
+  title.textContent = certificate.title;
+  card.append(issuer, title);
+  if (certificate.description) { const detail = document.createElement('p'); detail.textContent = certificate.description; card.append(detail); }
   const url = safeURL(certificate.credentialUrl || '');
   if (url) {
     const link = document.createElement('a');
@@ -185,8 +193,9 @@ for (const certificate of visible(data.certifications)) {
     link.rel = 'noopener noreferrer';
     link.className = 'credential-link';
     link.textContent = 'Show credential ↗';
-    $('#awards').lastElementChild.append(link);
+    card.append(link);
   }
+  $('#awards').append(card);
 }
 const defaultNotes = [
  ['How six agents review a research question','A planner splits a question into searches. The researcher gathers papers from arXiv, while the reviewer checks their relevance. The trend analyst looks for recurring ideas. A writer combines the evidence and a critic checks the draft. A useful test is to pick one claim and follow it back to the paper. A fluent summary alone cannot tell you whether that link holds.'],
@@ -376,7 +385,7 @@ $('#contact-form').onsubmit=async event=>{
 
 // Reveal items as they enter from either edge of the viewport.
 if ('IntersectionObserver' in window) {
-  const selector = 'main section > small, main section > h2, .services-intro, .service-list article, .approach, .principles-grid article, .experiments figure, .timeline-row, #skills details, #awards details, #notes details, #projects > div, #contact > div, #contact > form, .lab-carousel';
+  const selector = 'main section > small, main section > h2, .services-intro, .service-list article, .approach, .principles-grid article, .experiments figure, .timeline-row, #skills details, .achievement-grid article, #awards article, #notes details, #projects > div, #contact > div, #contact > form, .lab-carousel';
   const observed = new WeakSet();
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
