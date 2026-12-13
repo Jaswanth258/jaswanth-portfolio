@@ -54,25 +54,22 @@
 </section>
 <section id="work"><small>Portfolio</small><h2>Selected work</h2><div id="filters"></div><div id="projects"></div></section>
 <section id="research" aria-labelledby="research-title">
-<small>Ongoing research · EAG-Verifier</small>
+<small>Ongoing research · E5-EXP-02</small>
 <h2 id="research-title">Detecting hallucinations in AI-generated text</h2>
-<p>When a model makes a claim, can we find the right passage and tell whether it supports the claim, contradicts it, or leaves the question open? I’m testing those two steps separately.</p>
+<p>I’m building a local, evidence-grounded verifier that checks claims in AI-generated text against a source. The pipeline extracts sentences, selects evidence, scores each claim with a fine-tuned DeBERTa-v3 model, and applies a task-specific decision policy.</p>
 <div class="experiments">
 <figure>
-<figcaption>How often did the right evidence rank first?</figcaption>
-<p>FEVER · Recall@1 across 300 verifiable claims</p>
-<div style="--score:45.67%">BM25 <b>45.67%</b></div>
-<div style="--score:46.67%">Dense retrieval <b>46.67%</b></div>
-<div style="--score:52%">Hybrid retrieval <b>52.00%</b></div>
-<div style="--score:42%">Hybrid + reranker <b>42.00%</b></div>
-<p>Combining keyword and semantic search put the right passage first for 156 claims. Adding a reranker dropped that count to 126.</p>
+<figcaption>What happens when source documents are too long?</figcaption>
+<p>RAGTruth · summary evidence selection</p>
+<strong>62.64%</strong>
+<p>In an initial pilot, 560 of 894 summary premises exceeded the model’s 512-token limit. BM25 selects the three most relevant source sentences within a 384-token budget; the reported mean premise length fell to 88 tokens.</p>
 </figure>
 <figure>
-<figcaption>When should a verifier withhold judgment?</figcaption>
-<p>RAGTruth · 6,844 sentence claims from 900 responses</p>
-<strong>−7.88 pp</strong>
-<p>Change in classification accuracy after adding an evidence check. The check made the verifier withhold judgment on 830 claims. In this experiment, the extra caution hurt overall accuracy.</p>
-<details><summary>How I tested it</summary><p>I compared the same verifier with and without a rule that checks how much of the claim the evidence covers, how far apart retrieval scores are and how uncertain the inference model is. I grouped responses by their 150 source documents when estimating uncertainty.</p></details>
+<figcaption>How does the verifier perform?</figcaption>
+<p>RAGTruth · validation tuning · 4,630 sentences</p>
+<strong>0.642 macro F1</strong>
+<p>The selected checkpoint achieved 0.592 F1 on the REFUTES class (0.658 precision, 0.538 recall). These are validation results, not final test results; the official RAGTruth test split remains held out.</p>
+<details><summary>How the pipeline works</summary><p>Sentence extraction preserves character offsets. BM25 selects evidence for summaries; QA and data-to-text use full context. A fine-tuned DeBERTa-v3 model scores support, insufficient evidence, or contradiction. Thresholds are calibrated separately by task, with argmax retained for QA because of limited positive examples.</p></details>
 </figure>
 </div>
 </section>
@@ -117,7 +114,7 @@
 </article>
 <article class="lab-slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
 <div class="lab-slide-heading"><span class="lab-index">02 / ONGOING RESEARCH</span><h3>Hallucination Detection</h3><p>Test whether evidence supports the individual claims in a generated response.</p></div>
-<ol class="lab-steps"><li><b>Extract</b><p>Break an AI response into claims.</p></li><li><b>Retrieve</b><p>Find candidate evidence with keyword, semantic or hybrid search.</p></li><li><b>Verify</b><p>Compare each claim with evidence using natural language inference.</p></li><li><b>Evaluate</b><p>Measure retrieval and verdicts, and investigate errors.</p></li></ol>
+<ol class="lab-steps"><li><b>Extract</b><p>Split a response into claims and preserve their text offsets.</p></li><li><b>Select</b><p>Use BM25 to select evidence for long summaries.</p></li><li><b>Verify</b><p>Score each claim against its evidence with DeBERTa-v3.</p></li><li><b>Calibrate</b><p>Apply task-specific decision thresholds and inspect the verdict.</p></li></ol>
 <a class="lab-link" href="#research">Explore the research ↓</a>
 </article>
 <article class="lab-slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
