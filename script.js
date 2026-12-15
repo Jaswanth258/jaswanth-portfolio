@@ -39,6 +39,42 @@ siteMenu.addEventListener('click', event => { if (event.target === siteMenu) sit
 const badge = $('.identity-badge');
 const badgeMotion = $('.badge-motion');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+// Enhance pointer interactions only on devices with a fine pointer.
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+const cursor = document.querySelector('.dev-cursor');
+if (finePointer.matches && !reducedMotion.matches && cursor) {
+  let cursorFrame = 0, x = 0, y = 0;
+  window.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse') return;
+    x = event.clientX; y = event.clientY;
+    cursor.classList.add('is-visible');
+    if (!cursorFrame) cursorFrame = requestAnimationFrame(() => {
+      cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      cursorFrame = 0;
+    });
+    cursor.classList.toggle('is-interactive', !!event.target.closest('a, button, select, summary, input, textarea, .identity-badge'));
+  }, {passive:true});
+  document.addEventListener('pointerout', event => { if (!event.relatedTarget) cursor.classList.remove('is-visible'); });
+  document.addEventListener('pointermove', event => {
+    const card = event.target.closest('.project');
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--tilt-x', `${((event.clientY - rect.top) / rect.height - .5) * -6}deg`);
+    card.style.setProperty('--tilt-y', `${((event.clientX - rect.left) / rect.width - .5) * 6}deg`);
+  }, {passive:true});
+  document.addEventListener('pointerout', event => {
+    const card = event.target.closest('.project');
+    if (card && !card.contains(event.relatedTarget)) { card.style.removeProperty('--tilt-x'); card.style.removeProperty('--tilt-y'); }
+  });
+  let scrollFrame = 0;
+  window.addEventListener('scroll', () => {
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(() => {
+      const hero = document.querySelector('.hero');
+      if (hero && hero.getBoundingClientRect().bottom > 0) hero.style.setProperty('--hero-parallax', `${Math.min(window.scrollY * .12, 80)}px`);
+      scrollFrame = 0;
+    });
+  }, {passive:true});
+}
 const highlights = document.querySelector('.highlights');
 if (highlights && 'IntersectionObserver' in window && !reducedMotion.matches) {
   const counterObserver = new IntersectionObserver(entries => {
