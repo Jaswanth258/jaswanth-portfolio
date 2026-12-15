@@ -2,6 +2,7 @@ import {createServer} from 'node:http';
 import {readFile,appendFile} from 'node:fs/promises';
 const files=new Map([['/','text/html'],['/index.html','text/html'],['/styles.css','text/css'],['/script.js','text/javascript'],['/assets/jaswanth.jpg','image/jpeg']]);
 files.set('/assets/aerial_farm.png','image/png');
+files.set('/assets/hero-portrait.png','image/png');
 files.set('/defaults.js','text/javascript');
 files.set('/portfolio-data.js','text/javascript');
 files.set('/admin.html','text/html');

@@ -39,6 +39,25 @@ siteMenu.addEventListener('click', event => { if (event.target === siteMenu) sit
 const badge = $('.identity-badge');
 const badgeMotion = $('.badge-motion');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const highlights = document.querySelector('.highlights');
+if (highlights && 'IntersectionObserver' in window && !reducedMotion.matches) {
+  const counterObserver = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    counterObserver.disconnect();
+    for (const counter of highlights.querySelectorAll('[data-count]')) {
+      const target = Number(counter.dataset.count);
+      const decimals = (counter.dataset.count.split('.')[1] || '').length;
+      const start = performance.now();
+      const tick = now => {
+        const progress = Math.min((now - start) / 1100, 1);
+        counter.textContent = (target * (1 - Math.pow(1 - progress, 3))).toFixed(decimals);
+        if (progress < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  }, {threshold: .3});
+  counterObserver.observe(highlights);
+}
 const tickerToggle = $('.ticker-toggle');
 const tickerTrack = $('.roles-track');
 function syncTicker() {
