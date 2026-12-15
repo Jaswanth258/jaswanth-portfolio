@@ -550,16 +550,16 @@ const DEFAULT_DATA = {
     {
       "id": 8,
       "title": "NLP ",
-      "issuer": "NPTEL IIIT Kharagpur",
+      "issuer": "NPTEL",
       "icon": "🏅",
-      "description": "",
+      "description": "Covers approaches to processing and understanding human language.",
       "visible": true
     },
     {
       "id": 9,
       "title": "Computer Vision",
       "issuer": "NPTEL",
-      "description": "",
+      "description": "Covers methods for understanding and analyzing images.",
       "visible": true
     },
     {

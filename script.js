@@ -13,7 +13,11 @@ $('#hero-tagline').textContent = data.about.tagline;
 $('#hero-greeting').textContent = data.about.greeting;
 for (const stat of data.about.stats || []) {
   const item = document.createElement('p');
-  item.textContent = stat.value + (stat.suffix || '') + ' ' + stat.label;
+  const label = String(stat.label || '');
+  if (/projects built/i.test(label)) item.textContent = visible(data.projects).length + ' Projects';
+  else if (/certifications/i.test(label)) item.textContent = visible(data.certifications).filter(c => !/google cloud arcade/i.test(c.title)).length + ' Certifications & programs';
+  else if (/internship/i.test(label)) item.textContent = visible(data.experience).filter(e => /intern/i.test(e.title || '')).length + ' Internships';
+  else item.textContent = stat.value + (stat.suffix || '') + ' ' + label;
   $('#about-stats').append(item);
 }
 $('.name').textContent = data.about.name;
@@ -40,7 +44,7 @@ const badge = $('.identity-badge');
 const badgeMotion = $('.badge-motion');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 // Enhance pointer interactions only on devices with a fine pointer.
-const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 761px)');
 const cursor = document.querySelector('.dev-cursor');
 if (finePointer.matches && !reducedMotion.matches && cursor) {
   let cursorFrame = 0, x = 0, y = 0;
@@ -48,13 +52,17 @@ if (finePointer.matches && !reducedMotion.matches && cursor) {
     if (event.pointerType !== 'mouse') return;
     x = event.clientX; y = event.clientY;
     cursor.classList.add('is-visible');
+    document.documentElement.classList.add('custom-cursor-active');
     if (!cursorFrame) cursorFrame = requestAnimationFrame(() => {
       cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       cursorFrame = 0;
     });
     cursor.classList.toggle('is-interactive', !!event.target.closest('a, button, select, summary, input, textarea, .identity-badge'));
   }, {passive:true});
-  document.addEventListener('pointerout', event => { if (!event.relatedTarget) cursor.classList.remove('is-visible'); });
+  const hideCursor = () => { cursor.classList.remove('is-visible'); document.documentElement.classList.remove('custom-cursor-active'); };
+  document.addEventListener('pointerout', event => { if (!event.relatedTarget) hideCursor(); });
+  window.addEventListener('blur', hideCursor);
+  finePointer.addEventListener('change', event => { if (!event.matches) hideCursor(); });
   document.addEventListener('pointermove', event => {
     const card = event.target.closest('.project');
     if (!card) return;
@@ -235,11 +243,12 @@ for (const certificate of visible(data.certifications)) {
   const card = document.createElement('article');
   card.className = 'credential-card';
   const issuer = document.createElement('small');
-  issuer.textContent = certificate.issuer || 'Credential';
+  issuer.textContent = /^NPTEL IIIT KHARAGPUR$/i.test((certificate.issuer || '').trim()) ? 'NPTEL' : certificate.issuer || 'Credential';
   const title = document.createElement('h4');
   title.textContent = certificate.title;
   card.append(issuer, title);
-  if (certificate.description) { const detail = document.createElement('p'); detail.textContent = certificate.description; card.append(detail); }
+  const description = certificate.description || ({'nlp':'Covers approaches to processing and understanding human language.', 'computer vision':'Covers methods for understanding and analyzing images.'})[(certificate.title || '').trim().toLowerCase()];
+  if (description) { const detail = document.createElement('p'); detail.textContent = description; card.append(detail); }
   const url = safeURL(certificate.credentialUrl || '');
   if (url) {
     const link = document.createElement('a');
