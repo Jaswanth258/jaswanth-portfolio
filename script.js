@@ -10,7 +10,8 @@ function safeURL(value) {
 $('#about-name').textContent = data.about.name;
 $('#about-bio').textContent = data.about.bio;
 $('#hero-tagline').textContent = data.about.tagline;
-$('#hero-greeting').textContent = data.about.greeting;
+const greeting = String(data.about.greeting || '').trim();
+$('#hero-greeting').textContent = /\b(?:i['’]?m|i am)\s*[,!]?$/i.test(greeting) ? `${greeting} ${data.about.name}` : greeting;
 for (const stat of data.about.stats || []) {
   const item = document.createElement('p');
   const label = String(stat.label || '');
